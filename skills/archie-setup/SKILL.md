@@ -5,7 +5,7 @@ description: Prepare a repo for Archie — record its project facts in AGENTS.md
 
 # Set up Archie
 
-The conventions ship inside this bundle, so the per-repo work is small: show the **mode** the folder's remote gives it — the planning tree on files, or in Archie — record the **facts** an agent cannot guess — the gate commands, how to start the real app, and the branch and commit conventions — and lay down the **baseline standards** the review checks against. In Archie, it also reports how every skill step **binds** to a row of the human's flows. Everything else about the repo is readable from the code and is not recorded.
+The conventions ship inside this bundle, so the per-repo work is small: show the **mode** this session plans in — the planning tree on files, or in one Archie Project — record the **facts** an agent cannot guess — the gate commands, how to start the real app, and the branch and commit conventions — and lay down the **baseline standards** the review checks against. In Archie, it also reports how every skill step **binds** to a row of the human's flows. Everything else about the repo is readable from the code and is not recorded.
 
 Explore, present, confirm, then write. Nothing reaches disk before the user has seen the draft, and nothing is ever written in Archie: the rows are the human's to create in Settings.
 
@@ -13,13 +13,13 @@ Explore, present, confirm, then write. Nothing reaches disk before the user has 
 
 ### Where the tree lives
 
-The folder plans in Archie when its `origin` remote clearly matches a repo of one Project in the Index, which the `get_index` operation returns through the Archie MCP server's `execute_read`. Compare host and path only, so `git@github.com:me/app.git` matches `https://github.com/me/app`. No `origin`, no match or no Archie connection means the tree lives on files, as the steps below describe. Several matches, or an unclear one, means asking the human which Project this is.
+You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project's full description, and when they leave you unsure, ask the human. The `get_index` operation returns the Index, and `get_project` one Project, both through the Archie MCP server's `execute_read`. When no Project fits, or there is no Archie connection, the tree lives on files, as the steps below describe.
 
 In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers.
 
 A Status, marker, Type or Label a step names is the one whose description fits it; when none clearly fits, or several do, stop and ask the human, naming the step and `/archie-setup`. The operations the Archie MCP server's `discover` serves say how each is read and written. Brief any helper you dispatch or invoke with the mode.
 
-Keep what decided the mode for step 3: the Project the remote matched, an `origin` no Project names, no `origin`, or no Archie server connected.
+Keep what decided the mode for step 3: the signal that settled the Project, or the human's answer; or, on files, that no Project fits or no Archie server is connected.
 
 Fill in every fact below from the repo. A fact is settled only when you have **read the command or the value in a file** — anything else becomes a question for the user in step 3.
 
@@ -47,7 +47,7 @@ Done when every need in `bindings.md` names its row or carries a proposal.
 
 One message, then wait:
 
-- **The mode, and what decided it.** In Archie, the Project's Key and name, and the remote that matched it. On files, the reason: no `origin`; an `origin` no Project names, which the human binds by adding it to the Project's repos in the web app and re-running setup; or no Archie server connected, with the lines below.
+- **The mode, and what decided it.** In Archie, the Project's Key and name, and the signal that settled it — a Task key, the reference, the folder, the conversation, a Project's description — or the human's answer. On files, the reason: no Project fits, which the human settles by saying in the Project's description where its work lives and re-running setup; or no Archie server connected, with the lines below.
 - In Archie, the bindings report from step 2.
 - The drafted facts section, verbatim as it will appear in `AGENTS.md`.
 - Every fact the repo did not settle, named, with a direct question and two ways to answer: give the value, or say **remove** and the line is left out.

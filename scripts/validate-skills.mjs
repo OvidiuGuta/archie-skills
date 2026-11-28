@@ -58,8 +58,11 @@ const ROSTER = new Set([...USER_ONLY_SKILLS, ...MODEL_INVOKED_SKILLS])
 // Archie mode. A skill that touches the tree carries a `Where the tree lives`
 // block whose heading, first sentence and binding paragraph are pinned
 // verbatim, the way the guard sentence is, so the switch cannot drift between
-// copies (ADR 0011). The first sentence binds the folder through the
-// `get_index` operation, run with the Archie MCP's `execute_read`; the binding
+// copies (ADR 0011). The first sentence has the session work out where it
+// plans by judgement: a Task key settles the Project, and otherwise the
+// reference, the folder, the conversation and the Index's Projects decide,
+// with `get_project` for a full description and the human asked when unsure
+// (ADR-0129 in the archie repo); the binding
 // paragraph fits every Status, marker, Type and Label a step names by its
 // description, and leaves how each is read and written to the operations
 // `discover` serves. Every other skill carries no block: the
@@ -82,7 +85,7 @@ const ARCHIE_MODE_SKILLS = new Set([
 ])
 const ARCHIE_MODE_HEADING = /^#{2,3} Where the tree lives$/m
 const ARCHIE_MODE_SWITCH =
-  "The folder plans in Archie when its `origin` remote clearly matches a repo of one Project in the Index, which the `get_index` operation returns through the Archie MCP server's `execute_read`."
+  'You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project\'s full description, and when they leave you unsure, ask the human.'
 const ARCHIE_MODE_BINDING =
   "A Status, marker, Type or Label a step names is the one whose description fits it; when none clearly fits, or several do, stop and ask the human, naming the step and `/archie-setup`. The operations the Archie MCP server's `discover` serves say how each is read and written. Brief any helper you dispatch or invoke with the mode."
 // The block runs from its heading to the end of the binding paragraph. Every
