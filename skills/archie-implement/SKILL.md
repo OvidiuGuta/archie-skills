@@ -64,13 +64,13 @@ Done when every criterion has an entry, and every driven one has its screenshot 
 
 ## 3. Task mode: build inline
 
-Set the Task's `Status:` to `in-progress` and record the baseline: `git rev-parse HEAD`. In Archie the first Task to go `in-progress` moves the Epic on to being implemented too.
+Set the Task's `Status:` to `in-progress` (`in-progress`) and record the baseline: `git rev-parse HEAD`. In Archie the first Task to go `in-progress` moves the Epic on to the Status whose description fits an Epic being implemented (`in-progress`) too.
 
 Invoke the Task's engineer **inline, in this conversation** — you are the engineer. **A red gate halts the run**: report the failing command and its output.
 
 Then prove every acceptance criterion (step 2) against `git diff <baseline>` plus the untracked files. A criterion that is unmet goes back into the loop until it holds or the gap is named.
 
-Set `Status:` to `ready-for-review` and **stop dirty** — the user tests from the working tree. Give the step 6 report, then offer to complete: at the user's word, set `done` and commit following the repo's commit conventions.
+Set `Status:` to `ready-for-review` (`in-progress`) and **stop dirty** — the user tests from the working tree. Give the step 6 report, then offer to complete: at the user's word, set `done` (`complete`) and commit following the repo's commit conventions.
 
 ## 4. Epic mode: orchestrate
 
@@ -78,19 +78,19 @@ Run the `ready-for-agent` Tasks in `Blocked by` order, skipping the `done` ones.
 
 Per Task:
 
-1. Set `Status: in-progress` and record the Task's baseline: `git rev-parse HEAD`.
+1. Set `Status: in-progress` (`in-progress`) and record the Task's baseline: `git rev-parse HEAD`.
 2. **Dispatch an engineer as a sub-agent, through the sub-agent tool**, with one instruction: run the Task's engineer skill on this Task reference.
 3. Read the gate results from its report. **A red gate halts the whole run.**
 4. Prove every acceptance criterion yourself (step 2) against `git diff <task baseline>` plus the untracked files. You read and drive the app; the engineer writes.
 5. Criteria unmet: **one fix round**. Dispatch the engineer again with exact instructions — the criterion, the file and line, what to change. Unmet after that, halt the run with a short report — what went wrong and a suggested fix — because the user's read is the faster way out of a loop.
 6. A **gap** in a `/archie-verify` report — a user story no Task ever built — halts the run. There is no Task for that behaviour and no criteria to build it against, so a fix round has nothing to bite on. Report what is missing and name `/archie-to-tasks`.
-7. Criteria met: set `Status: done`, commit following the repo's commit conventions (default `<reference>: <task title>`), and give a one-line readout — reference, gate results, verdict, commit SHA — before moving on.
+7. Criteria met: set `Status: done` (`complete`), commit following the repo's commit conventions (default `<reference>: <task title>`), and give a one-line readout — reference, gate results, verdict, commit SHA — before moving on.
 
 ## 5. Epic mode: review on the PR
 
 Run these after the last Task.
 
-1. Write `Status: ready-for-review` into the leaf's `epic.md`. It stays there through both passes and the fix round.
+1. Write `Status: ready-for-review` (`in-progress`) into the leaf's `epic.md`. It stays there through both passes and the fix round.
 2. Invoke `/archie-pr` on the Epic for a **draft** PR. It pushes the branch and writes the title and body.
 3. **First pass.** Invoke `/archie-review` **inline, in this conversation**, on the Epic and the PR, briefed **unattended** — inline because it dispatches sub-agents of its own. It runs one pass: it posts its report and triage on the PR and hands back the findings it kept as exit criteria. A pass with no findings is the final report: go to step 6.
 4. **Fix, once.** With every finding dropped, go to step 5. Otherwise dispatch an engineer sub-agent through the sub-agent tool running `/archie-tdd` on those exit criteria. **A red gate halts the run.** Commit the fix as `<reference>: review fixes` and invoke `/archie-pr` on the Epic to push it and refresh the PR's body.

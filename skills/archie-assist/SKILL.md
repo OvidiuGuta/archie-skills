@@ -30,7 +30,7 @@ Two gates:
 - **The blocking edges are met.** Every Task on `Blocked by` is `done`.
 - **The label is `ready-for-human`.** A `ready-for-agent` Task halts here and names `/archie-implement`. Any other value, and a task file with no `Label` line, halts and names what it found.
 
-Then set `Status:` to `in-progress`.
+Then set `Status:` to `in-progress` (`in-progress`).
 
 ## 2. Derive the path now, at guide time
 
@@ -62,7 +62,7 @@ A criterion unverified because a step did not take is **one trip back to step 3 
 
 ## 5. Set the status and report once
 
-Set `Status:` to `ready-for-review`. `done` is the user's word and only the user writes it.
+Set `Status:` to `ready-for-review` (`in-progress`). `done` is the user's word and only the user writes it.
 
 ```md
 _Assisted:_ {Task reference} — {Task title}

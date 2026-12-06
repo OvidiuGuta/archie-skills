@@ -100,7 +100,7 @@ The closing Task uses that same file: `Integration: this Task`, `Blocked by` eve
 
 In Archie `Blocked by` is the Task's `blocks` edges and the `Integration:` line is its Type. The `Label:` and `Builds:` lines stay in the body, as on files.
 
-Every Task starts at `Status: todo`. The implementing skills write `in-progress` and `ready-for-review` from there. In task mode `done` is the user's word; in epic mode `/archie-implement` writes it itself after its criteria check, and stamps the leaf's `epic.md` with `Status: ready-for-review` when the last Task lands — the one status an Epic ever carries.
+Every Task starts at `Status: todo` (`to-do`). The implementing skills write `in-progress` (`in-progress`) and `ready-for-review` (`in-progress`) from there. In task mode `done` (`complete`) is the user's word; in epic mode `/archie-implement` writes it itself after its criteria check, and stamps the leaf's `epic.md` with `Status: ready-for-review` (`in-progress`) when the last Task lands — the one status an Epic ever carries.
 
 The numbers are the approved list's order at first slice, and thereafter **identity**. A re-slice never renumbers: a surviving Task keeps the number it has, a new one takes the next unused number in the leaf, and a deleted Task leaves a gap that is never backfilled, because reusing a number would make an old reference resolve to different work. A Task is referenced as `3.2#1` — its Epic, then `#`, then its number.
 
@@ -114,4 +114,4 @@ Done when every approved Task has a file, each with a `Status`, a `Label`, its `
 
 ## 5. Hand off
 
-In Archie, move the Epic to the Status whose description fits an Epic ready to build. Report the leaf's path, the Task count, and the first Task by reference (`3.2#1`, or its key in Archie). Name `/archie-implement` as the next move and stop. The Epic is now sliced, and everything after this runs AFK.
+In Archie, move the Epic to the Status whose description fits an Epic ready to build (`to-do`). Report the leaf's path, the Task count, and the first Task by reference (`3.2#1`, or its key in Archie). Name `/archie-implement` as the next move and stop. The Epic is now sliced, and everything after this runs AFK.
