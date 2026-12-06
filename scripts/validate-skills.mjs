@@ -62,10 +62,12 @@ const ROSTER = new Set([...USER_ONLY_SKILLS, ...MODEL_INVOKED_SKILLS])
 // plans by judgement: a Task key settles the Project, and otherwise the
 // reference, the folder, the conversation and the Index's Projects decide,
 // with `get_project` for a full description and the human asked when unsure
-// (ADR-0129 in the archie repo); the binding
-// paragraph fits every Status, marker, Type and Label a step names by its
-// description, and leaves how each is read and written to the operations
-// `discover` serves. Every other skill carries no block: the
+// (ADR-0129 in the archie repo). The paragraph after it maps the tree's files
+// onto Tasks, and the binding paragraph binds every Type, Label and Status a
+// step names by its description: a Type or Label with none fitting stops the
+// skill, a Status falls back to the only one in the step's group and is
+// otherwise skipped, and how each row is read and written is left to the
+// operations `discover` serves (ADR 0026). Every other skill carries no block: the
 // helpers — interview, research, prototype, domain-modeling, standards — learn
 // the mode from the dispatching skill's brief, and `archie-agent` is a persona
 // that carries no workflow (ADR-0117 in the archie repo).
@@ -87,10 +89,10 @@ const ARCHIE_MODE_HEADING = /^#{2,3} Where the tree lives$/m
 const ARCHIE_MODE_SWITCH =
   'You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project\'s full description, and when they leave you unsure, ask the human.'
 const ARCHIE_MODE_BINDING =
-  "A Status, marker, Type or Label a step names is the one whose description fits it; when none clearly fits, or several do, stop and ask the human, naming the step and `/archie-setup`. The operations the Archie MCP server's `discover` serves say how each is read and written. Brief any helper you dispatch or invoke with the mode."
+  "Every Type, Label and Status a step names binds to a row of the human's flows by its description. A Type or Label binds to the one whose description fits; with none, stop and name `/archie-setup`, since nothing is created without it. A Status binds to the one whose description fits the move, or else to the only Status in the group the step names beside it; with neither, skip the move and say so in the report, since the work reads its state off content. With several fitting, ask the human in one line. The operations the Archie MCP server's `discover` serves say how each row is read and written. Brief any helper you dispatch or invoke with the mode."
 // The block runs from its heading to the end of the binding paragraph. Every
-// copy must read the same, so the sentences between the pinned ones cannot
-// drift either.
+// copy must read the same, so the sentences between the pinned ones, the
+// mapping paragraph among them, cannot drift either.
 const ARCHIE_MODE_BLOCK = /^#{2,3} Where the tree lives$[\s\S]*?Brief any helper you dispatch or invoke with the mode\./m
 // A tree skill carries workflow only (ADR-0117 in the archie repo): no Agent,
 // no assignee, no identity check through `get_agent`, and no `guide`, which
@@ -106,8 +108,8 @@ const AGENT_BAN = /\bAgents?\b|\b[Aa]ssignees?\b|\bget_agent\b|`guide`|\bguide I
 // server's tools, or of a server tool by an operation's name, was written to
 // the retired surface.
 const STALE_MCP_TOOL = /MCP server's `(?!(?:discover|execute_read|execute_write)`)[a-z_]+`|\bserver's (?:own )?tools\b/
-// `/archie-setup` walks the skills' needs list in its own reference, which is
-// the archie-skills side of the contract the seeded `Next:` lines keep.
+// `/archie-setup` walks the skills' needs list in its own reference, and
+// reports how each need binds to the human's flows.
 const SETUP_BINDINGS = 'references/bindings.md'
 
 let firstArchieModeBlock = null
