@@ -1,5 +1,7 @@
 # Generic skills
 
+**Status:** ready-for-review
+
 In Archie, the archie skills work on any Workflow the human builds, the way the worklinq skills work on any Jira setup. They route on the Epic's own content, own the layout of what they write, and bind each Type and Status they need by its description, falling back to the Status group. A prod Archie starts with nothing seeded, so the human builds the flows by hand and nothing in the skills may assume `**Next:**` lines or a seeded shape.
 
 ## Decisions
