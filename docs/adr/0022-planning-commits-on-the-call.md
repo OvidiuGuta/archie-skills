@@ -24,6 +24,8 @@ Design's gate settles only what reaches beyond one Task, so no design decision b
 
 ## Archie mode has five Epic Statuses
 
+_Superseded by [0026](0026-in-archie-the-skills-own-the-layout-and-route-on-content.md): in Archie the skills route on the Epic's content and read no `Next:` line._
+
 One Status per planning step put Thin, Scoped, Specified, Designed and Sliced on the board, two of which the chaining made momentary. The planning steps now share one **Planning** Status whose `Next:` line names a skill per condition, read off what the Epic holds as files mode already does. The Epic Workflow is Planning → Ready → In progress → In review → Done. `/archie-to-tasks` sets Ready, `/archie-implement` sets In progress and In review, and Done is the human's.
 
 At a split the children are created in Planning, each blocked by the sibling before it, so only the first can be opened and finishing one unblocks the next with nothing to promote. The parent's planning ends at the split, so it goes to In progress and waits there for its children.

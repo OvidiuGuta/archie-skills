@@ -9,7 +9,7 @@ One reference — a Task (`3.2#1`, or its key) or a leaf Epic (`3.2`, or its key
 
 A Task reference selects **task mode**: you build it inline and stop dirty for the user to test. An Epic reference selects **epic mode**: you orchestrate an engineer sub-agent per Task, and the engineer writes every line — staying out of the diff is what makes your proof honest.
 
-**Which engineer runs a Task is read off its `Integration:` line** — in Archie, off its Type. `this Task` is the leaf's closing Task and opens `/archie-verify`, which covers the whole leaf at the seam; anything else opens `/archie-tdd`, whose outer loop that Task deferred. Both report the same shape, so nothing after the dispatch changes.
+**Which engineer runs a Task is read off its `Integration:` line**, in Archie as on files. `this Task` is the leaf's closing Task and opens `/archie-verify`, which covers the whole leaf at the seam; anything else opens `/archie-tdd`, whose outer loop that Task deferred. Both report the same shape, so nothing after the dispatch changes.
 
 ## 1. Resolve and gate
 
@@ -17,9 +17,9 @@ A Task reference selects **task mode**: you build it inline and stop dirty for t
 
 You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project's full description, and when they leave you unsure, ask the human. The `get_index` operation returns the Index, and `get_project` one Project, both through the Archie MCP server's `execute_read`. When no Project fits, or there is no Archie connection, the tree lives on files, as the steps below describe.
 
-In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers.
+In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers, and in Archie each file is part of a Task: `epic.md` is the Epic's body, `spec.md` its `## Spec` section with the Spec's headings one level down, a task file a Task's body, a child directory a child Epic, `Blocked by` the Task's `blocks` edges, and a research finding a Note linked to the Epic.
 
-A Status, marker, Type or Label a step names is the one whose description fits it; when none clearly fits, or several do, stop and ask the human, naming the step and `/archie-setup`. The operations the Archie MCP server's `discover` serves say how each is read and written. Brief any helper you dispatch or invoke with the mode.
+Every Type, Label and Status a step names binds to a row of the human's flows by its description. A Type or Label binds to the one whose description fits; with none, stop and name `/archie-setup`, since nothing is created without it. A Status binds to the one whose description fits the move, or else to the only Status in the group the step names beside it; with neither, skip the move and say so in the report, since the work reads its state off content. With several fitting, ask the human in one line. The operations the Archie MCP server's `discover` serves say how each row is read and written. Brief any helper you dispatch or invoke with the mode.
 
 Everything resolves from the reference: Epics are numbered directories nested under `.archie/`, so `3.2` is child `02` of child `03` of the root, and `#1` is `tasks/01-<slug>.md` inside it. The leaf's `spec.md` sits beside the `tasks/` folder.
 
@@ -64,13 +64,13 @@ Done when every criterion has an entry, and every driven one has its screenshot 
 
 ## 3. Task mode: build inline
 
-Set the Task's `Status:` to `in-progress` and record the baseline: `git rev-parse HEAD`. In Archie the first Task to go `in-progress` moves the Epic on to being implemented too.
+Set the Task's `Status:` to `in-progress` (group `in-progress`) and record the baseline: `git rev-parse HEAD`. In Archie the first Task to go `in-progress` moves the Epic on to the Status whose description fits an Epic being implemented (group `in-progress`) too.
 
 Invoke the Task's engineer **inline, in this conversation** — you are the engineer. **A red gate halts the run**: report the failing command and its output.
 
 Then prove every acceptance criterion (step 2) against `git diff <baseline>` plus the untracked files. A criterion that is unmet goes back into the loop until it holds or the gap is named.
 
-Set `Status:` to `ready-for-review` and **stop dirty** — the user tests from the working tree. Give the step 6 report, then offer to complete: at the user's word, set `done` and commit following the repo's commit conventions.
+Set `Status:` to `ready-for-review` (group `in-progress`) and **stop dirty** — the user tests from the working tree. Give the step 6 report, then offer to complete: at the user's word, set `done` (group `complete`) and commit following the repo's commit conventions.
 
 ## 4. Epic mode: orchestrate
 
@@ -78,19 +78,19 @@ Run the `ready-for-agent` Tasks in `Blocked by` order, skipping the `done` ones.
 
 Per Task:
 
-1. Set `Status: in-progress` and record the Task's baseline: `git rev-parse HEAD`.
+1. Set `Status: in-progress` (group `in-progress`) and record the Task's baseline: `git rev-parse HEAD`. In Archie the first Task to go `in-progress` moves the Epic on to the Status whose description fits an Epic being implemented (group `in-progress`) too.
 2. **Dispatch an engineer as a sub-agent, through the sub-agent tool**, with one instruction: run the Task's engineer skill on this Task reference.
 3. Read the gate results from its report. **A red gate halts the whole run.**
 4. Prove every acceptance criterion yourself (step 2) against `git diff <task baseline>` plus the untracked files. You read and drive the app; the engineer writes.
 5. Criteria unmet: **one fix round**. Dispatch the engineer again with exact instructions — the criterion, the file and line, what to change. Unmet after that, halt the run with a short report — what went wrong and a suggested fix — because the user's read is the faster way out of a loop.
 6. A **gap** in a `/archie-verify` report — a user story no Task ever built — halts the run. There is no Task for that behaviour and no criteria to build it against, so a fix round has nothing to bite on. Report what is missing and name `/archie-to-tasks`.
-7. Criteria met: set `Status: done`, commit following the repo's commit conventions (default `<reference>: <task title>`), and give a one-line readout — reference, gate results, verdict, commit SHA — before moving on.
+7. Criteria met: set `Status: done` (group `complete`), commit following the repo's commit conventions (default `<reference>: <task title>`), and give a one-line readout — reference, gate results, verdict, commit SHA — before moving on.
 
 ## 5. Epic mode: review on the PR
 
 Run these after the last Task.
 
-1. Write `Status: ready-for-review` into the leaf's `epic.md`. It stays there through both passes and the fix round.
+1. Write `Status: ready-for-review` (group `in-progress`) into the leaf's `epic.md`. It stays there through both passes and the fix round.
 2. Invoke `/archie-pr` on the Epic for a **draft** PR. It pushes the branch and writes the title and body.
 3. **First pass.** Invoke `/archie-review` **inline, in this conversation**, on the Epic and the PR, briefed **unattended** — inline because it dispatches sub-agents of its own. It runs one pass: it posts its report and triage on the PR and hands back the findings it kept as exit criteria. A pass with no findings is the final report: go to step 6.
 4. **Fix, once.** With every finding dropped, go to step 5. Otherwise dispatch an engineer sub-agent through the sub-agent tool running `/archie-tdd` on those exit criteria. **A red gate halts the run.** Commit the fix as `<reference>: review fixes` and invoke `/archie-pr` on the Epic to push it and refresh the PR's body.

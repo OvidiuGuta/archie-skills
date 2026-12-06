@@ -5,7 +5,7 @@ description: Prepare a repo for Archie — record its project facts in AGENTS.md
 
 # Set up Archie
 
-The conventions ship inside this bundle, so the per-repo work is small: show the **mode** this session plans in — the planning tree on files, or in one Archie Project — record the **facts** an agent cannot guess — the gate commands, how to start the real app, and the branch and commit conventions — and lay down the **baseline standards** the review checks against. In Archie, it also reports how every skill step **binds** to a row of the human's flows. Everything else about the repo is readable from the code and is not recorded.
+The conventions ship inside this bundle, so the per-repo work is small: show the **mode** this session plans in — the planning tree on files, or in one Archie Project — record the **facts** an agent cannot guess — the gate commands, how to start the real app, and the branch and commit conventions — and lay down the **baseline standards** the review checks against. In Archie, it also reports how every skill step **binds** to a row of the human's flows, and on an empty Index proposes a starter flow. Everything else about the repo is readable from the code and is not recorded.
 
 Explore, present, confirm, then write. Nothing reaches disk before the user has seen the draft, and nothing is ever written in Archie: the rows are the human's to create in Settings.
 
@@ -15,9 +15,9 @@ Explore, present, confirm, then write. Nothing reaches disk before the user has 
 
 You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project's full description, and when they leave you unsure, ask the human. The `get_index` operation returns the Index, and `get_project` one Project, both through the Archie MCP server's `execute_read`. When no Project fits, or there is no Archie connection, the tree lives on files, as the steps below describe.
 
-In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers.
+In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers, and in Archie each file is part of a Task: `epic.md` is the Epic's body, `spec.md` its `## Spec` section with the Spec's headings one level down, a task file a Task's body, a child directory a child Epic, `Blocked by` the Task's `blocks` edges, and a research finding a Note linked to the Epic.
 
-A Status, marker, Type or Label a step names is the one whose description fits it; when none clearly fits, or several do, stop and ask the human, naming the step and `/archie-setup`. The operations the Archie MCP server's `discover` serves say how each is read and written. Brief any helper you dispatch or invoke with the mode.
+Every Type, Label and Status a step names binds to a row of the human's flows by its description. A Type or Label binds to the one whose description fits; with none, stop and name `/archie-setup`, since nothing is created without it. A Status binds to the one whose description fits the move, or else to the only Status in the group the step names beside it; with neither, skip the move and say so in the report, since the work reads its state off content. With several fitting, ask the human in one line. The operations the Archie MCP server's `discover` serves say how each row is read and written. Brief any helper you dispatch or invoke with the mode.
 
 Keep what decided the mode for step 3: the signal that settled the Project, or the human's answer; or, on files, that no Project fits or no Archie server is connected.
 
@@ -41,7 +41,7 @@ Files mode skips this step.
 
 Walk every need in [`references/bindings.md`](./references/bindings.md) against the Index the `get_index` operation returns, as it describes.
 
-Done when every need in `bindings.md` names its row or carries a proposal.
+Done when every need in `bindings.md` is reported as binds, binds by group, gap, several or unchecked, and every gap and several carries a proposal, or, on an Index with no Types, the starter flow is drafted.
 
 ## 3. Present and confirm
 

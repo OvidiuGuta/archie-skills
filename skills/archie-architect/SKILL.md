@@ -19,9 +19,9 @@ You hold no discipline of your own. Every judgement below belongs to the step yo
 
 You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project's full description, and when they leave you unsure, ask the human. The `get_index` operation returns the Index, and `get_project` one Project, both through the Archie MCP server's `execute_read`. When no Project fits, or there is no Archie connection, the tree lives on files, as the steps below describe.
 
-In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers.
+In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers, and in Archie each file is part of a Task: `epic.md` is the Epic's body, `spec.md` its `## Spec` section with the Spec's headings one level down, a task file a Task's body, a child directory a child Epic, `Blocked by` the Task's `blocks` edges, and a research finding a Note linked to the Epic.
 
-A Status, marker, Type or Label a step names is the one whose description fits it; when none clearly fits, or several do, stop and ask the human, naming the step and `/archie-setup`. The operations the Archie MCP server's `discover` serves say how each is read and written. Brief any helper you dispatch or invoke with the mode.
+Every Type, Label and Status a step names binds to a row of the human's flows by its description. A Type or Label binds to the one whose description fits; with none, stop and name `/archie-setup`, since nothing is created without it. A Status binds to the one whose description fits the move, or else to the only Status in the group the step names beside it; with neither, skip the move and say so in the report, since the work reads its state off content. With several fitting, ask the human in one line. The operations the Archie MCP server's `discover` serves say how each row is read and written. Brief any helper you dispatch or invoke with the mode.
 
 **A loose idea** — no reference, just a subject. There is nothing on disk yet, so the step is **scope**, on a new root Epic.
 
@@ -42,7 +42,7 @@ Read it off the files, using the table in `epic-tree.md`. Nothing records this, 
 | `spec.md` complete, no `tasks/` | `/archie-to-tasks` |
 | `tasks/` populated | none — the leaf is planned; name `/archie-implement` and the Task to start with |
 
-In Archie, the step is the skill the Epic's Status names on its `**Next:**` line, so a card the human drags is an instruction to the next run. A line with one skill per condition routes to the one whose condition holds — the planning Status names a skill per row of the table above, read off what the Epic holds. Children are read before the Status, as on files, and an Epic blocked by an unfinished sibling is refused, naming the sibling to finish first. A skill past planning, such as `/archie-implement`, is named rather than run. When the Status has no `Next:` line, or its line names no skill in this bundle that clearly applies, stop and ask the human which step to run, naming the Status and `/archie-setup`.
+In Archie the table reads the Epic's body and children through the mapping above, so the step comes off what the Epic holds whatever its Status says: `## Decisions` and `## Spec` in the body, `_Not yet designed._` under the Spec, child Epics or Tasks beneath it. Child Epics are read first, as on files: an Epic that has them gets their states named before anything else is read. An Epic blocked by an unfinished sibling is refused, naming the sibling to finish first. A skill past planning, such as `/archie-implement`, is named rather than run.
 
 **Say the step before you run it**, in one line, so the user can redirect you into a different one:
 
@@ -50,7 +50,7 @@ In Archie, the step is the skill the Epic's Status names on its `**Next:**` line
 `3.2` has a Spec and no design yet. Running `/archie-design`.
 ```
 
-The user overrules this freely. Re-scoping a leaf that already has Tasks, re-slicing after a change of mind, designing again after a pivot — all legitimate, and all reached by them naming the step rather than by you inferring it. Where the step they name drops work that already exists, say what it drops and let them confirm.
+The user overrules this freely, in Archie as on files. Re-scoping a leaf that already has Tasks, re-slicing after a change of mind, designing again after a pivot — all legitimate, and all reached by them naming the step rather than by you inferring it. Where the step they name drops work that already exists, say what it drops and let them confirm.
 
 ## 3. Run the step, then stop
 
