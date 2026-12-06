@@ -5,7 +5,7 @@ description: Prepare a repo for Archie — record its project facts in AGENTS.md
 
 # Set up Archie
 
-The conventions ship inside this bundle, so the per-repo work is small: show the **mode** this session plans in — the planning tree on files, or in one Archie Project — record the **facts** an agent cannot guess — the gate commands, how to start the real app, and the branch and commit conventions — and lay down the **baseline standards** the review checks against. In Archie, it also reports how every skill step **binds** to a row of the human's flows. Everything else about the repo is readable from the code and is not recorded.
+The conventions ship inside this bundle, so the per-repo work is small: show the **mode** this session plans in — the planning tree on files, or in one Archie Project — record the **facts** an agent cannot guess — the gate commands, how to start the real app, and the branch and commit conventions — and lay down the **baseline standards** the review checks against. In Archie, it also reports how every skill step **binds** to a row of the human's flows, and on an empty Index proposes a starter flow. Everything else about the repo is readable from the code and is not recorded.
 
 Explore, present, confirm, then write. Nothing reaches disk before the user has seen the draft, and nothing is ever written in Archie: the rows are the human's to create in Settings.
 
@@ -41,7 +41,7 @@ Files mode skips this step.
 
 Walk every need in [`references/bindings.md`](./references/bindings.md) against the Index the `get_index` operation returns, as it describes.
 
-Done when every need in `bindings.md` names its row or carries a proposal.
+Done when every need in `bindings.md` is reported as binds, binds by group, gap, several or unchecked, and every gap and several carries a proposal, or, on an Index with no Types, the starter flow is drafted.
 
 ## 3. Present and confirm
 
