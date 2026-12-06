@@ -42,7 +42,7 @@ Read it off the files, using the table in `epic-tree.md`. Nothing records this, 
 | `spec.md` complete, no `tasks/` | `/archie-to-tasks` |
 | `tasks/` populated | none — the leaf is planned; name `/archie-implement` and the Task to start with |
 
-In Archie, the step is the skill the Epic's Status names on its `**Next:**` line, so a card the human drags is an instruction to the next run. A line with one skill per condition routes to the one whose condition holds — the planning Status names a skill per row of the table above, read off what the Epic holds. Children are read before the Status, as on files, and an Epic blocked by an unfinished sibling is refused, naming the sibling to finish first. A skill past planning, such as `/archie-implement`, is named rather than run. When the Status has no `Next:` line, or its line names no skill in this bundle that clearly applies, stop and ask the human which step to run, naming the Status and `/archie-setup`.
+In Archie the table reads the Epic's body and children through the mapping above, so the step comes off what the Epic holds whatever its Status says: `## Decisions` and `## Spec` in the body, `_Not yet designed._` under the Spec, child Epics or Tasks beneath it. Child Epics are read first, as on files: an Epic that has them gets their states named before anything else is read. An Epic blocked by an unfinished sibling is refused, naming the sibling to finish first. A skill past planning, such as `/archie-implement`, is named rather than run.
 
 **Say the step before you run it**, in one line, so the user can redirect you into a different one:
 
@@ -50,7 +50,7 @@ In Archie, the step is the skill the Epic's Status names on its `**Next:**` line
 `3.2` has a Spec and no design yet. Running `/archie-design`.
 ```
 
-The user overrules this freely. Re-scoping a leaf that already has Tasks, re-slicing after a change of mind, designing again after a pivot — all legitimate, and all reached by them naming the step rather than by you inferring it. Where the step they name drops work that already exists, say what it drops and let them confirm.
+The user overrules this freely, in Archie as on files. Re-scoping a leaf that already has Tasks, re-slicing after a change of mind, designing again after a pivot — all legitimate, and all reached by them naming the step rather than by you inferring it. Where the step they name drops work that already exists, say what it drops and let them confirm.
 
 ## 3. Run the step, then stop
 
