@@ -4,4 +4,4 @@ Reached by `/archie-architect`, and typeable by name. Cuts a Specified Epic's Sp
 
 ## Archie mode
 
-In a bound folder `Blocked by` is the Task's `blocks` edges and the `Integration:` line is its Type, while the `Label:` and `Builds:` lines stay in the body, as on files. Every Status and Type is the one whose description fits the step, an undesigned leaf halts the run, and the Epic moves to the Status whose description fits an Epic ready to build (`to-do`) once the Tasks are written.
+In a bound folder `Blocked by` is the Task's `blocks` edges, while the `Integration:`, `Label:` and `Builds:` lines stay in the body, as on files, so the closing Task is marked by its `Integration: this Task` line and created, like every Task, with the Type whose description fits a buildable slice. Every Status is the one whose description fits the step, an undesigned leaf halts the run, and the Epic moves to the Status whose description fits an Epic ready to build (`to-do`) once the Tasks are written.

@@ -9,7 +9,7 @@ One reference — a Task (`3.2#1`, or its key) or a leaf Epic (`3.2`, or its key
 
 A Task reference selects **task mode**: you build it inline and stop dirty for the user to test. An Epic reference selects **epic mode**: you orchestrate an engineer sub-agent per Task, and the engineer writes every line — staying out of the diff is what makes your proof honest.
 
-**Which engineer runs a Task is read off its `Integration:` line** — in Archie, off its Type. `this Task` is the leaf's closing Task and opens `/archie-verify`, which covers the whole leaf at the seam; anything else opens `/archie-tdd`, whose outer loop that Task deferred. Both report the same shape, so nothing after the dispatch changes.
+**Which engineer runs a Task is read off its `Integration:` line**, in Archie as on files. `this Task` is the leaf's closing Task and opens `/archie-verify`, which covers the whole leaf at the seam; anything else opens `/archie-tdd`, whose outer loop that Task deferred. Both report the same shape, so nothing after the dispatch changes.
 
 ## 1. Resolve and gate
 

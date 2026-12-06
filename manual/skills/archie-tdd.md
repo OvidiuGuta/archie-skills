@@ -4,4 +4,4 @@ The build half of every flow, running the [double loop](../../docs/adr/0010-impl
 
 ## Archie mode
 
-In a bound folder the Task and its leaf's Spec are read from Archie, the `Integration:` line is the Task's Type, and a prototype is an html Asset on the Epic. `STANDARDS.md` stays on disk.
+In a bound folder the Task and its leaf's Spec are read from Archie, the `Integration:` line is read from the Task's body, as on files, and a prototype is an html Asset on the Epic. `STANDARDS.md` stays on disk.
