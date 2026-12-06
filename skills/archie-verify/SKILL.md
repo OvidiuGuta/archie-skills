@@ -56,7 +56,7 @@ Find the repo's lint, typecheck, test and build commands — `AGENTS.md`, the pa
 
 ## 5. Report
 
-In Archie, set the closing Task's `Status:` to `ready-for-review` (`in-progress`) first: the board says the leaf is proved whether or not an orchestrator is in the room.
+In Archie, set the closing Task's `Status:` to `ready-for-review` (group `in-progress`) first: the board says the leaf is proved whether or not an orchestrator is in the room.
 
 ```md
 _Verified:_ {the leaf reference and title}

@@ -4,4 +4,4 @@ User-callable, and the counterpart for the work an agent cannot do: a `ready-for
 
 ## Archie mode
 
-In a bound folder the reference is a Task key and its blocking edges are its `blocks` edges. It moves the Task to `in-progress` (`in-progress`) once the gates clear and ends on the Status whose description fits a Task ready for review (`in-progress`).
+In a bound folder the reference is a Task key and its blocking edges are its `blocks` edges. It moves the Task to `in-progress` (group `in-progress`) once the gates clear and ends on the Status whose description fits a Task ready for review (group `in-progress`).

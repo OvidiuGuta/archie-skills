@@ -172,13 +172,13 @@ On **split** or **specify**, write the Epic in one go: create `.archie/<path>/` 
 
 An Epic that already had an `epic.md` is updated in the same single write: the intent sharpened if this session sharpened it, `## Decisions` extended with this session's residue. Its existing lines were settled at this resolution too and are not rewritten away.
 
-On **split**, that write carries the `Children` section and step 5 creates them. On **specify**, give it the Status whose description fits an Epic in planning (`to-do`), then invoke `/archie-to-spec` **inline, in this session**: it asks nothing, its whole input is the conversation that just happened, and a fresh window would read that off files instead. You still write no `spec.md` yourself. When it reports, that is step 6.
+On **split**, that write carries the `Children` section and step 5 creates them. On **specify**, give it the Status whose description fits an Epic in planning (group `to-do`), then invoke `/archie-to-spec` **inline, in this session**: it asks nothing, its whole input is the conversation that just happened, and a fresh window would read that off files instead. You still write no `spec.md` yourself. When it reports, that is step 6.
 
 ## 5. Split, if that is the call
 
 A child is created **thin**: its directory and its position in the parent's list follow `epic-tree.md`, its `epic.md` holds the title and one or two lines of intent, and it has **no `## Decisions` heading** — not even an empty one, which would make it indistinguishable from a scoped Epic. Nothing else goes in it: no decisions, no questions, no notes toward its own session. It gets its own scoping session later, and everything you could write into it now is something that session will know better.
 
-In Archie, every child takes the Status whose description fits an Epic in planning (`to-do`) and is blocked by the sibling before it in build order, so only the first can be opened; the parent takes the Status whose description fits an Epic in progress (`in-progress`), since its planning ends here.
+In Archie, every child takes the Status whose description fits an Epic in planning (group `to-do`) and is blocked by the sibling before it in build order, so only the first can be opened; the parent takes the Status whose description fits an Epic in progress (group `in-progress`), since its planning ends here.
 
 The deferred questions themselves are **not** copied down: they shaped the child's intent, and its own interview will raise the live ones with the siblings' code to read.
 
