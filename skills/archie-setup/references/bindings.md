@@ -25,7 +25,7 @@ One Type whose description fits both binds both needs, and both rows report it.
 
 ### Statuses, from the `get_workflow` operation
 
-Run the `get_workflow` operation with `execute_read` for the Workflow the Index names beside each Type bound above, passing the Workflow's name as the `name` in its `inputs`, so a flow with no Tasks yet is checked too. Two Types on one Workflow read it once.
+Run the `get_workflow` operation from a script in the Archie MCP server's `execute_read` for the Workflow the Index names beside each Type bound above, by the Workflow's name, so a flow with no Tasks yet is checked too. Two Types on one Workflow read it once.
 
 | Need: a Status that fits | Group | Read in the Workflow of | Moved there by |
 | --- | --- | --- | --- |
