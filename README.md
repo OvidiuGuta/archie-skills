@@ -151,7 +151,7 @@ One page each, written by the ticket that built the skill.
 
 **Persona**
 
-- [`/archie-agent`](manual/skills/archie-agent.md) — be one of your Archie Agents: its instructions, and its name on every call
+- [`/archie-agent`](manual/skills/archie-agent.md) — be one of your Archie Agents: its instructions, and every call signed as it
 
 **Authoring**
 

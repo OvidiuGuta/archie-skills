@@ -32,7 +32,7 @@ The server answers an unsigned request with a challenge, and the harness opens t
 
 ## Who a session acts as
 
-A session acts as the Agent [`/archie-agent`](skills/archie-agent.md) named, its helpers included, or as Archie when none is loaded, so the board shows who did the work. Which Task a session works never changes who it is: the workflow skills carry only a workflow, and an Agent's instructions say what it does (ADR-0117 in the archie repo).
+A session Archie started for an Agent acts only as that Agent, and so does every T3 thread that comes from one (ADR-0153 in the archie repo). Your own acts as the Agent [`/archie-agent`](skills/archie-agent.md) named, or as Archie when none is loaded. Helpers act as their session does, so the board shows who did the work. Which Task a session works never changes who it is: the workflow skills carry only a workflow, and an Agent's instructions say what it does (ADR-0117 in the archie repo).
 
 In Archie the tree's files are parts of Tasks: `epic.md` is an Epic's body, `spec.md` its `## Spec` section, a task file a Task's body and a child directory a child Epic, so the skills read the same markers in a body as in a file.
 
