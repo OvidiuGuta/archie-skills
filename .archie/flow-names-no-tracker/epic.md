@@ -1,5 +1,7 @@
 # The flow names no tracker
 
+**Status:** ready-for-review
+
 The skills describe only the flow and know nothing of Archie the app: `archie-agent`, Archie mode and the connecting guide go. A plan is kept in files unless another installed skill keeps plans and says this one is its own (ADR-0027). Planning and building from Tasks in Archie stays possible through Archie's own `archie` skill, and this lands after the archie repo's `bridge-ships-skills` is published.
 
 ## Decisions
