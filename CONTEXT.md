@@ -47,6 +47,10 @@ _Avoid_: merge score, readiness score, effort score
 Where a feature's integration tests attach. Fixed in a Specified Epic's Spec, spanning every Task in that leaf — every Task builds against it and the Closing Task writes the tests on it — which is what puts it at altitude for the Spec and leaves each module's internals to the Task that builds it. Chosen by preferring one the repo already uses, sitting as high as possible, and using as few as possible — which is unjudgeable until the module surface underneath it is known, so it is confirmed in the Design session rather than alongside the Spec's what. Once baked in it is expensive to move.
 _Avoid_: test boundary, integration point, test hook
 
+**Keeper**:
+Another installed skill that keeps plans, and terms and ADRs, for any work it says is its own. With none, or when it says no, they are kept in the repo. The skills never name one: they say what a part of the plan is or what is now true of the work, and the keeper finds its place.
+_Avoid_: tracker, backend, mode
+
 **Tracer bullet**:
 The shape of a Task: a narrow but complete path through every layer, fired end to end so something observable happens at the far end. The reason a Task carries exactly one demoable outcome rather than one layer's worth of work.
 _Avoid_: vertical slice, spike, walking skeleton

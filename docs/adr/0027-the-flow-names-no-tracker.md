@@ -9,6 +9,7 @@ Two alternatives were rejected. A thin Archie mode, naming the mapping and leavi
 ## Consequences
 
 - The seam is a skill's description that says it keeps plans. A step here says in neutral words what a part of the plan is, or what is true of the work now, and the keeper finds its place. Archie's keeper is its `archie` skill (ADR-0161 in the archie repo).
+- What already exists stays where it is. A keeper is installed for a whole machine, so its presence says nothing about one repo: a plan already under `.archie/` stays in files, and otherwise the keeper says whether the work is its own, files when it says no, the human asked when that is unclear or several claim it. Terms and ADRs follow the same rule, checked apart from the plan, so neither is ever split between the repo and a keeper, though a plan can sit in one and its decisions in the other.
 - How a part or a state lands in a keeper is that keeper's judgement, not a mapping here.
 - `/archie-setup` prepares the repo and nothing else. Whether a keeper's setup fits the flow is asked of the keeper, on request, from the needs this bundle lists in neutral words.
 - `archie-agent` leaves the bundle: Archie ships it (ADR-0161 in the archie repo).
