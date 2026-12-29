@@ -103,8 +103,8 @@ const ARCHIE_MODE_BLOCK = /^#{2,3} Where the tree lives$[\s\S]*?Brief any helper
 // `guide` in backticks or as the "guide Index", so the English word passes.
 const AGENT_BAN = /\bAgents?\b|\b[Aa]ssignees?\b|\bget_agent\b|`guide`|\bguide Index\b/
 // The Archie MCP has three tools, `discover`, `execute_read` and
-// `execute_write`, and every other name is an operation one of them runs
-// (ADR-0123 in the archie repo). A skill or manual page that speaks of the
+// `execute_write`, and every other name is an operation a script in one
+// of the execute tools runs (ADR-0123 and ADR-0154 in the archie repo). A skill or manual page that speaks of the
 // server's tools, or of a server tool by an operation's name, was written to
 // the retired surface.
 const STALE_MCP_TOOL = /MCP server's `(?!(?:discover|execute_read|execute_write)`)[a-z_]+`|\bserver's (?:own )?tools\b/
@@ -329,7 +329,7 @@ for (const file of linkedFiles) {
   if (file.startsWith(SKILLS_DIR) || file.startsWith(MANUAL_DIR) || file === README) {
     readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
       const stale = STALE_MCP_TOOL.exec(line)?.[0]
-      if (stale) fail(file, `line ${index + 1} speaks of \`${stale}\`; name the operation and the execute tool that runs it, or \`discover\` (ADR-0123 in the archie repo)`)
+      if (stale) fail(file, `line ${index + 1} speaks of \`${stale}\`; name the operation and the execute tool whose script runs it, or \`discover\` (ADR-0123 and ADR-0154 in the archie repo)`)
     })
   }
 
