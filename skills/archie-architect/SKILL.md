@@ -31,18 +31,18 @@ No `.archie/`, and no other skill keeping the plan, is a repo that has never bee
 
 ## 2. Read the state, name the step
 
-Read it off the files, using the table in `epic-tree.md`. Nothing records this, so nothing about it can be stale:
+Read it off what the Epic holds, using the table in `epic-tree.md`, whatever state is recorded beside it: the parts cannot be stale, and a recorded state can. Take the first row that matches:
 
 | What you find | The step |
 | --- | --- |
-| a loose idea, or `epic.md` with no `## Decisions` heading | `/archie-scope` |
 | child `NN-<slug>` directories | none here — name the children's states and ask which to open |
+| a loose idea, or `epic.md` with no `## Decisions` heading | `/archie-scope` |
 | `epic.md` carrying `## Decisions`, no children, no `spec.md` | `/archie-to-spec` |
 | `spec.md` carrying `_Not yet designed._` | `/archie-design` |
 | `spec.md` complete, no `tasks/` | `/archie-to-tasks` |
 | `tasks/` populated | none — the leaf is planned; name `/archie-implement` and the Task to start with |
 
-In Archie the table reads the Epic's body and children, so the step comes off what the Epic holds whatever its Status says: `## Decisions` and `## Spec` in the body, `_Not yet designed._` under the Spec, child Epics or Tasks beneath it. Child Epics are read first, as on files: an Epic that has them gets their states named before anything else is read. An Epic blocked by an unfinished sibling is refused, naming the sibling to finish first. A skill past planning, such as `/archie-implement`, is named rather than run.
+**An Epic recorded as waiting on an unfinished sibling is refused**: name the sibling to finish first, and stop. The parent's `Children` list is an order and records no wait, so in files any child can be opened.
 
 **Say the step before you run it**, in one line, so the user can redirect you into a different one:
 
@@ -50,7 +50,7 @@ In Archie the table reads the Epic's body and children, so the step comes off wh
 `3.2` has a Spec and no design yet. Running `/archie-design`.
 ```
 
-The user overrules this freely, in Archie as on files. Re-scoping a leaf that already has Tasks, re-slicing after a change of mind, designing again after a pivot — all legitimate, and all reached by them naming the step rather than by you inferring it. Where the step they name drops work that already exists, say what it drops and let them confirm.
+The user overrules the step freely. Re-scoping a leaf that already has Tasks, re-slicing after a change of mind, designing again after a pivot — all legitimate, and all reached by them naming the step rather than by you inferring it. Where the step they name drops work that already exists, say what it drops and let them confirm.
 
 ## 3. Run the step, then stop
 

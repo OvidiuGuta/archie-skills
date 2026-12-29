@@ -33,7 +33,7 @@ The answers are already yours. The session settled them question by question, `/
 
 Assemble the Spec's material from what the session produced: the intent and `Decisions` in `epic.md`, the terms and ADRs the session wrote, and the findings it pointed at in `.archie/research/`.
 
-**When the session is not in context** — a fresh `/archie-to-spec 3.2` — read the same material off disk: this Epic's `epic.md`, every ancestor's `epic.md` up the path, `CONTEXT.md`, the ADRs touching this area, the earlier siblings' code, and the findings its `## Research` lists. In Archie the ADRs and the terms are the Project's Notes, and the findings are the Notes linked to this Epic. A gap you can close by reading is not a question; one that genuinely never got answered goes back to the user.
+**When the session is not in context** — a fresh `/archie-to-spec 3.2` — read the same material back: this Epic's `epic.md`, every ancestor's `epic.md` up the path, `CONTEXT.md`, the ADRs touching this area, the earlier siblings' code, and the findings its `## Research` lists or that are linked to it. A gap you can close by reading is not a question; one that genuinely never got answered goes back to the user.
 
 Write in the glossary's vocabulary throughout. Where the synthesis **contradicts an ADR**, hand it to `/archie-domain-modeling` rather than quietly overriding it — whether the contradiction amends or supersedes is that skill's call, not yours.
 
@@ -50,10 +50,10 @@ Two rules govern the rest, and they are what keeps a Spec true weeks later:
 - **Name surfaces, never file locations.** A surface is what other code or a person calls: an endpoint and its shape, a URL, a CLI flag, an exported API, a module or component name, a package. Those are what was agreed and they survive a refactor; `apps/api/src/shift/shift.controller.ts` does not, and the code is where that lives.
 - **`User Stories` is long.** Every aspect of the work, one story each, in the template's `As a … I want … so that …` form. `/archie-to-tasks` slices against this list, so a thin list hides work rather than removing it.
 
-Anything the session settled that reaches past this Epic belongs in `CONTEXT.md` or `docs/adr/` — in Archie, the Project's Notes — not only in the Spec: the tree is disposable and the Spec goes with it. Invoke `/archie-domain-modeling` on anything still unrecorded before you finish.
+Anything the session settled that reaches past this Epic belongs in `CONTEXT.md` or `docs/adr/`, not only in the Spec: the tree is disposable and the Spec goes with it. Invoke `/archie-domain-modeling` on anything still unrecorded before you finish.
 
 Done when `spec.md` exists, every section other than the two placeholders carries content, and no line names a path.
 
 ## 4. Hand off
 
-Report in one line — the path, or the Epic's key — then name `/archie-design` as the next step and stop. The Epic is now **Specified** and undesigned, and nothing can be built from it until the how is settled.
+Report in one line — the path, or the Epic's key — then name `/archie-design` as the next step and stop. The Epic is **Specified** and undesigned, and nothing can be built from it until the how is settled.
