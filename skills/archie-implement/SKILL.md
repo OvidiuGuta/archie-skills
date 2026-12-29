@@ -72,7 +72,9 @@ Invoke the Task's engineer **inline, in this conversation** — you are the engi
 
 Then prove every acceptance criterion (step 2) against `git diff <baseline>` plus the untracked files. A criterion that is unmet goes back into the loop until it holds or the gap is named.
 
-The Task is now **ready for review**, which in files is its `Status: ready-for-review` line. **Stop dirty** — the user tests from the working tree. Give the step 6 report, then offer to complete: at the user's word the Task is **done**, in files `Status: done`. Commit following the repo's commit conventions, and pin a proof kept outside the repo.
+The Task is now **ready for review**, which in files is its `Status: ready-for-review` line. **Stop dirty** — the user tests from the working tree. Give the step 6 report, then offer to complete.
+
+Only at the user's word is the Task **done**, in files `Status: done`, the work committed following the repo's commit conventions, and a proof kept outside the repo pinned. When that leaves every Task in the Epic `done`, the Epic is now **ready for review**, which here in files is said and not written.
 
 ## 4. Epic mode: orchestrate
 

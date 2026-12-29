@@ -61,7 +61,7 @@ A directory holding both children and a `spec.md` is the exception to the table:
 
 ## Progress is derived too
 
-An Epic's progress is the state of the Tasks in its subtree, counted when it is asked for, and an Epic is complete when every Task beneath it is `done`. A state a planning step says of an Epic, such as **in planning**, is only said: in files nothing is written for it, so nothing can be stale. The one status line an `epic.md` ever carries is the `Status: ready-for-review` that `/archie-implement` writes when the last Task lands.
+An Epic's progress is the state of the Tasks in its subtree, counted when it is asked for, and an Epic is complete when every Task beneath it is `done`. A state a planning step says of an Epic, such as **in planning**, is only said: in files nothing is written for it, so nothing can be stale. The one status line an `epic.md` ever carries is the `Status: ready-for-review` that an Epic run of `/archie-implement` writes when the last Task lands.
 
 ## Identity numbering
 

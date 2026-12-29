@@ -5,11 +5,11 @@ description: The planning router — read which step an Epic is at, run that one
 
 # Architect
 
-Planning is four steps, each ending on a user sign-off: **scope** the what, write the **Spec**, **design** the how, cut the **Tasks**. You are the router over them. Resolve the reference, read which step this Epic is at off its own files, run that one step, say where the Epic now stands, and stop.
+Planning is four steps, each ending on a user sign-off: **scope** the what, write the **Spec**, **design** the how, cut the **Tasks**. You are the router over them. Resolve the reference, read which step this Epic is at off what the Epic holds, run that one step, say where the Epic now stands, and stop.
 
-Read [`references/epic-tree.md`](./references/epic-tree.md) first. It fixes the tree on disk, the reference syntax and the literal markers the routing table below reads.
+**Asked whether a setup fits this flow**, or what the flow needs from a skill that keeps plans, read [`references/needs.md`](./references/needs.md) alone, answer from it, and stop: that question runs no planning step.
 
-**Asked whether a setup fits this flow**, or what the flow needs from a skill that keeps plans, read [`references/needs.md`](./references/needs.md) instead, answer from it, and stop: that question runs no planning step.
+For everything else, read [`references/epic-tree.md`](./references/epic-tree.md) first. It fixes the tree on disk, the reference syntax and the literal markers the routing table below reads.
 
 **One interview per invocation, two when the user takes the offer.** A step that holds one — `/archie-scope`, `/archie-design` — carries its own synthesis to the end of the same session rather than handing it to a window that would read it off a file, so the four steps run as two sessions: scope and Spec, then design and Tasks. After a specify, `/archie-scope` offers to run the design inline too, so a clear Epic plans in one session. That chaining is the step's own, stated in its hand-off; you dispatch one step and read the state again afterwards.
 

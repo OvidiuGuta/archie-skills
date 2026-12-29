@@ -21,12 +21,12 @@ When another skill keeps the plan, each file a step names is a part of the plan,
 
 You are handed a reference — a root's slug, or `3.2`, which is child `02` of child `03` of the root, resolved down the numbered directories under `.archie/` — or the leaf the session in context just specified.
 
-Read its `spec.md` in full, plus its `epic.md`, every ancestor's `epic.md` up the path, `CONTEXT.md` and the ADRs touching this area. The `Problem Statement`, `Solution`, `User Stories` and `Out of Scope` are **settled input**: this session designs against them, it does not reopen them.
+Read its `spec.md` in full, plus its `epic.md`, every ancestor's `epic.md` up the path, `CONTEXT.md` and the ADRs touching this area. A `## Spec` section in the Epic's own text is that same Spec. The `Problem Statement`, `Solution`, `User Stories` and `Out of Scope` are **settled input**: this session designs against them, it does not reopen them.
 
 Three states stop the run:
 
 - **An Epic with children** is Split, so the Spec belongs to one of its leaves. Name the children and ask which one.
-- **No `spec.md`** means this leaf has not been specified. Name `/archie-to-spec` and stop.
+- **No Spec in either place** means this leaf has not been specified. Name `/archie-to-spec` and stop.
 - **`Implementation Decisions` no longer carrying `_Not yet designed._`** means this leaf has already been designed. Say what the existing design covers and get the overwrite agreed before touching it — and if `tasks/` exists, say what state its Tasks are in.
 
 Done when you hold one Specified, undesigned leaf and its Spec read end to end.

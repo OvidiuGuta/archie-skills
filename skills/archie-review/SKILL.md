@@ -26,7 +26,7 @@ The input is one of three:
 - **The current branch** — the diff is `git diff $(git merge-base main HEAD)` plus the untracked files `git status --porcelain` lists.
 - **An Epic reference** (`3.2`, resolved down the numbered directories under `.archie/`, or its key) — the diff is the branch-or-PR diff above; the Epic adds the contracts, the leaf's `spec.md`, or the `## Spec` section in the Epic's own text, and its `tasks/*.md`, which is what turns the Spec axis on.
 
-A PR or a branch handed over on its own has no plan, so look for no skill that keeps plans.
+A PR or a branch handed over on its own has no plan: review it from the diff, the PR's conversation and the repo alone.
 
 Confirm the diff is non-empty before going further: a bad ref or an empty diff fails here, not inside two parallel sub-agents.
 
@@ -124,9 +124,9 @@ Done when the user has named the findings in their words, or declined the round.
 
 One engineer sub-agent, dispatched through the sub-agent tool, running `/archie-tdd`, so the fix is driven by a test and re-runs the gates. A finding with no behaviour to drive, like a rename or a missing type, is a fix it makes without a test.
 
-Its brief is **exit criteria**: the complete list of what must be true once the fix lands, and nothing else. One entry per accepted finding — its `file:line`, the behaviour expected there, and what proves it. Paths and code belong here, unlike a Task's acceptance criteria, because the engineer is repairing a named line rather than building an outcome.
+Its brief carries two things: **where the plan lives**, as step 1 settled it, or that there is none; and the **exit criteria**, the complete list of what must be true once the fix lands, and nothing else. One entry per accepted finding — its `file:line`, the behaviour expected there, and what proves it. Paths and code belong here, unlike a Task's acceptance criteria, because the engineer is repairing a named line rather than building an outcome.
 
-Done when every accepted finding has an entry the engineer can check itself against.
+Done when the brief says where the plan lives, or that there is none, and every accepted finding has an entry the engineer can check itself against.
 
 ## 8. Verify the fix and re-grade
 

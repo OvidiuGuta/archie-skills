@@ -180,7 +180,7 @@ Every child is now **in planning**, and each one waits for the child before it i
 
 The deferred questions themselves are **not** copied down: they shaped the child's intent, and its own interview will raise the live ones with the siblings' code to read.
 
-Done when every cluster has a directory, an `epic.md` and a position in the parent's list, and the states and the waits above are said.
+Done, for a plan in files, when every cluster has a directory, a thin `epic.md` and a line in the parent's `Children` list. When another skill keeps the plan, done when it holds every child and has been told that each one is in planning, which child each one waits for, and that the parent is in progress.
 
 Then report the tree as it now stands, name `/archie-architect` on the first child as the next session, and stop. The chain ends here.
 
