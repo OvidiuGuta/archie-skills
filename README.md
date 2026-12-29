@@ -6,7 +6,7 @@
 
 A four-phase way of working with AI agents: **Setup**, **Planning** (HITL), **Implementing** (AFK) and **Reviewing**. Implementing and Reviewing loop until the branch grades mergeable, and Planning restarts the cycle on the next Epic. This repo is Archie's engineering skill bundle — eighteen skills, installable whole or by phase. It replaces mattpocock/skills.
 
-Planning is a conversation rather than a document. It runs in four steps, each ending on a sign-off, in one or two sessions, with `/archie-architect` as the router that reads which step an Epic is at off its own files. Implementing builds one Task inline or a whole leaf Epic through engineer sub-agents, proving every acceptance criterion; an Epic run ends on a draft PR it reviews unattended. Reviewing grades a branch, fixes the findings the user accepts, and re-grades in the same session.
+Planning is a conversation rather than a document. It runs in four steps, each ending on a sign-off, in one or two sessions, with `/archie-architect` as the router that reads which step an Epic is at off what the Epic holds. Implementing builds one Task inline or a whole leaf Epic through engineer sub-agents, proving every acceptance criterion; an Epic run ends on a draft PR it reviews unattended. Reviewing grades a branch, fixes the findings the user accepts, and re-grades in the same session.
 
 ## Flows
 
@@ -43,7 +43,7 @@ Use it when the change is small but the reasoning behind it is worth keeping, or
 
 ### full — the four phases
 
-Use it for a feature big enough that you cannot see the whole of it yet. Each phase is its own set of sessions and ends on artefacts the next phase reads, so the handoff is a file rather than a conversation you have to still be in.
+Use it for a feature big enough that you cannot see the whole of it yet. Each phase is its own set of sessions and ends on artefacts the next phase reads, so the handoff is a file rather than a conversation you have to still be in. Those files live under `.archie/`, unless [another installed skill keeps the plan](manual/structure.md#where-a-plan-is-kept).
 
 **Setup** — once per repo.
 
@@ -54,7 +54,7 @@ flowchart LR
 
 When another installed skill keeps your plans, ask `/archie-architect does my setup fit the flow?` to find out whether it has a place for everything the flow needs.
 
-**Planning** — HITL, one Epic at a time, one interview per session unless the work is clear enough to design inline. `/archie-architect` is the door: it resolves a reference like `3.2`, reads which step that Epic is at off its own files, announces it, and runs that one.
+**Planning** — HITL, one Epic at a time, one interview per session unless the work is clear enough to design inline. `/archie-architect` is the door: it resolves a reference like `3.2`, reads which step that Epic is at off what the Epic holds, announces it, and runs that one.
 
 ```mermaid
 flowchart LR
@@ -120,8 +120,8 @@ One page each, written by the ticket that built the skill.
 
 **Setup and records**
 
-- [`/archie-setup`](manual/skills/archie-setup.md) — records this repo's facts in `AGENTS.md`, and seeds `STANDARDS.md`
-- [`/archie-domain-modeling`](manual/skills/archie-domain-modeling.md) — terms into `CONTEXT.md`, decisions into `docs/adr/`
+- [`/archie-setup`](manual/skills/archie-setup.md) — records this repo's facts in `AGENTS.md`, seeds `STANDARDS.md`, and keeps `.archie/` committed
+- [`/archie-domain-modeling`](manual/skills/archie-domain-modeling.md) — terms into the glossary, decisions into ADRs
 - [`/archie-standards`](manual/skills/archie-standards.md) — coding standards into `STANDARDS.md`
 
 **Planning**
@@ -156,6 +156,5 @@ One page each, written by the ticket that built the skill.
 
 ## Working on the bundle
 
-- [Connecting a harness to Archie](manual/connecting.md) — the Claude Code and Codex lines, the OAuth sign-in, and who a session acts as
-- [Structure and conventions](manual/structure.md) — the layout, the skill-owned references, what varies per repo, and the validation gate
+- [Structure and conventions](manual/structure.md) — the layout, the skill-owned references, what varies per repo, where a plan is kept, and the validation gate
 - [`CONTEXT.md`](CONTEXT.md) and [`docs/adr/`](docs/adr/) — the design decisions behind the framework. A skill contradicting one of those ADRs is wrong

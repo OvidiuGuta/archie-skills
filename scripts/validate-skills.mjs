@@ -16,9 +16,8 @@ import { join, dirname, relative, resolve } from 'node:path'
 const ROOT = process.cwd()
 const SKILLS_DIR = join(ROOT, 'skills')
 const README = join(ROOT, 'README.md')
-// The README-facing pages: one per skill, plus connecting and structure.
-// `docs/` is the repo's own records — ADRs and agent notes — and is not
-// indexed here.
+// The README-facing pages: one per skill, plus structure. `docs/` is the
+// repo's own records, its ADRs, and is not indexed here.
 const MANUAL_DIR = join(ROOT, 'manual')
 const SKILL_DOCS_DIR = join(MANUAL_DIR, 'skills')
 const DOCS_DIR = join(ROOT, 'docs')
@@ -80,20 +79,11 @@ The steps below describe a plan kept in files under \`.archie/\`. A reference th
 
 When another skill keeps the plan, each file a step names is a part of the plan, and that skill finds its place. Write the headings, markers and lines exactly as given here, since the next step reads them. When a step says what is now true of the work, tell that skill; if it has no place for it, say so in the report and carry on. Tell any helper you dispatch where the plan lives.`
 
-// A tree skill carries workflow only (ADR-0117 in the archie repo): no Agent,
-// no assignee, no identity check through `get_agent`, and no `guide`, which
-// the MCP no longer has.
-// The patterns hit the entity names and nothing else: lowercase "agent" is the
-// harness's own (sub-agent, `ready-for-agent`, AGENTS.md), and the retired
-// tool is named only as `guide` in backticks or as the "guide Index", so the
-// English word passes.
-const AGENT_BAN = /\bAgents?\b|\b[Aa]ssignees?\b|\bget_agent\b|`guide`|\bguide Index\b/
-// The Archie MCP has three tools, `discover`, `execute_read` and
-// `execute_write`, and every other name is an operation a script in one
-// of the execute tools runs (ADR-0123 and ADR-0154 in the archie repo). A skill or manual page that speaks of the
-// server's tools, or of a server tool by an operation's name, was written to
-// the retired surface.
-const STALE_MCP_TOOL = /MCP server's `(?!(?:discover|execute_read|execute_write)`)[a-z_]+`|\bserver's (?:own )?tools\b/
+// The skills name no app (ADR 0027), so the bundle's own name, which is also
+// the app's, fails in any skill's markdown. The skill names, `/archie-*`, and
+// the folder, `.archie/`, are lowercase and pass. The installer display names
+// carry the word in `agents/openai.yaml`, which is not markdown.
+const APP_NAME = /Archie/
 // What the flow needs from a skill that keeps plans, in neutral words.
 // `/archie-architect` reads it when asked whether a setup fits (ADR 0027), and
 // nothing else points at it, so without the link it is never read.
@@ -293,30 +283,19 @@ for (const file of linkedFiles) {
     if (!existsSync(resolved)) fail(file, `link \`${target}\` points at a file that does not exist`)
   }
 
-  // Every markdown file of a tree skill, its SKILL.md and its references,
-  // frontmatter and fences included: a banned name anywhere in it is read by
-  // the model.
-  const owner = relative(SKILLS_DIR, file).split('/')[0]
-  if (file.startsWith(SKILLS_DIR) && PLAN_SKILLS.has(owner)) {
+  // Read whole, frontmatter and fences included: the model reads those too.
+  if (file.startsWith(SKILLS_DIR)) {
     readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
-      const banned = AGENT_BAN.exec(line)?.[0]
-      if (banned) fail(file, `line ${index + 1} names \`${banned.replaceAll('`', '')}\`; a workflow skill carries no Agent, assignee, \`get_agent\` or \`guide\` (ADR-0117 in the archie repo)`)
-    })
-  }
-
-  if (file.startsWith(SKILLS_DIR) || file.startsWith(MANUAL_DIR) || file === README) {
-    readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
-      const stale = STALE_MCP_TOOL.exec(line)?.[0]
-      if (stale) fail(file, `line ${index + 1} speaks of \`${stale}\`; name the operation and the execute tool whose script runs it, or \`discover\` (ADR-0123 and ADR-0154 in the archie repo)`)
+      if (APP_NAME.test(line)) fail(file, `line ${index + 1} uses the word "Archie"; a skill names no app (ADR 0027)`)
     })
   }
 
   // Outside a SKILL.md there is no bundle position to resolve against, so a
-  // skill reference is checked against the roster instead. ADRs and the agent
-  // notes are exempt: an ADR records the names that were true when it was
-  // written, including the ones since retired, and rewriting that is lying.
+  // skill reference is checked against the roster instead. ADRs are exempt: one
+  // records the names that were true when it was written, including the ones
+  // since retired, and rewriting that is lying.
   if (file.endsWith('SKILL.md')) continue
-  if (file.startsWith(join(DOCS_DIR, 'adr')) || file.startsWith(join(DOCS_DIR, 'agents'))) continue
+  if (file.startsWith(join(DOCS_DIR, 'adr'))) continue
   for (const ref of new Set(skillRefsIn(body))) {
     if (!ROSTER.has(ref)) fail(file, `references \`/${ref}\`, which is not a skill in the bundle`)
   }

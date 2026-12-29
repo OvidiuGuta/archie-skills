@@ -9,11 +9,9 @@ skills/
 └── archie-<name>/        SKILL.md, agents/openai.yaml, and its own references/ if it needs one
 manual/
 ├── skills/<name>.md      one page per skill, indexed by the README
-├── connecting.md         connecting a harness to Archie, and who a session acts as
 └── structure.md          this file
 docs/
-├── adr/                  the decisions behind the framework
-└── agents/               the conventions agents follow while working on this repo
+└── adr/                  the decisions behind the framework
 scripts/
 └── validate-skills.mjs   the bundle's only gate
 .claude-plugin/
@@ -39,16 +37,27 @@ The conventions are fixed by the framework rather than chosen per repo, so each 
 | [`archie-prototype/references/UI.md`](../skills/archie-prototype/references/UI.md) | The UI branch: variants on the real route, the switcher, and pruning to the winner |
 | [`archie-prototype/references/LOGIC.md`](../skills/archie-prototype/references/LOGIC.md) | The logic branch: the single-file demo, the portable module, and the walkthroughs |
 | [`archie-pr/references/summary-views.md`](../skills/archie-pr/references/summary-views.md) | Which view a PR's Summary draws for which change, and when to draw it as a diff |
-| [`archie-pr/references/screenshots.md`](../skills/archie-pr/references/screenshots.md) | Where a PR's screenshots live, in Archie, on files and ad-hoc |
+| [`archie-pr/references/screenshots.md`](../skills/archie-pr/references/screenshots.md) | Where a PR's screenshots live: for a plan in files, for one kept elsewhere, and for ad-hoc work |
 | [`archie-to-spec/references/spec-template.md`](../skills/archie-to-spec/references/spec-template.md) | Every section of `spec.md`, including the two the design session writes. The rules governing its content are in the skills' own steps |
 
 Everything else a skill needs — the facts section format, the task file's shape, the ADR bar — is a paragraph in the skill that uses it. A framework concept lives in exactly one skill, the one whose job it is: the altitude gate is `/archie-architect`'s, and the skills it composes are told nothing about it ([ADR 0012](../docs/adr/0012-a-skill-states-only-its-own-discipline.md)). A Task's contract is one task file and one `spec.md`, so the implementing skills read no framework conventions at all: see [ADR 0010](../docs/adr/0010-implementing-is-one-build-one-review-one-fix.md). In lite there is no task file either, and `/archie-tdd` builds off the contract it was handed ([ADR 0018](../docs/adr/0018-archie-runs-at-three-flows.md)).
 
 What genuinely varies per repo is **facts**, not conventions: the package manager, the gate commands, how to start the real app, and the branch and commit conventions. `/archie-setup` records those in a plain `## Project facts` section of `AGENTS.md`, found by its heading on a re-run; anything it cannot read out of the repo is asked of the user, who gives the value or removes the line, so the section only ever carries real answers. The file is the user's — no skill writes to it beyond that section ([ADR 0015](../docs/adr/0015-facts-are-user-confirmed-lines.md)).
 
-`CONTEXT.md`, `docs/adr/` and `STANDARDS.md` are the **repo's** domain docs, not Archie's. Archie reads and writes them, and so does anything else that keeps a glossary, ADRs or coding standards at the root. That sharing is deliberate: two competing glossaries in one repo is the failure mode, not two frameworks agreeing on one. `STANDARDS.md` goes one further — it is linked from `AGENTS.md`, so its rules bind any agent in the repo whether or not an Archie skill is running.
+Where a repo has them, `CONTEXT.md`, `docs/adr/` and `STANDARDS.md` are the **repo's** domain docs, not Archie's. Archie reads and writes them, and so does anything else that keeps a glossary, ADRs or coding standards at the root. That sharing is deliberate: two competing glossaries in one repo is the failure mode, not two frameworks agreeing on one. `STANDARDS.md` goes one further — it is linked from `AGENTS.md`, so its rules bind any agent in the repo whether or not an Archie skill is running.
 
 The design decisions behind the framework are in [`CONTEXT.md`](../CONTEXT.md) and [`docs/adr/`](../docs/adr/). A skill contradicting one of those ADRs is wrong.
+
+## Where a plan is kept
+
+In files under `.archie/`, and the bundle is complete that way on its own. Another installed skill may keep the plan instead: a **Keeper**, one whose description says it keeps plans for any work. What decides is what already exists, then whose the work is:
+
+- **A reference that resolves under `.archie/`** stays in files, whatever is installed.
+- **Any other plan** goes to the Keeper when it says the work is its own, and to files when it says no. When it is unsure, or several say yes, you are asked.
+- **Terms and ADRs** are settled apart from the plan. They stay in the repo when it has any, and otherwise follow the same question.
+- **Coding standards** always stay in the repo.
+
+The skills name no Keeper. They say what each part of a plan is and what is now true of the work, and the Keeper finds the place for it ([ADR 0027](../docs/adr/0027-the-flow-names-no-tracker.md)).
 
 ## Validating the bundle
 
@@ -70,6 +79,5 @@ It asserts that:
 - every skill ships an `agents/openai.yaml` carrying a `display_name` and a `short_description`
 - every skill has a page under [`manual/skills/`](skills/), linked from the README's index
 - each of the eleven skills that work with a plan carries the `Where the plan lives` block word for word as the script pins it: the plan is in files under `.archie/`, unless another installed skill keeps it ([ADR 0027](../docs/adr/0027-the-flow-names-no-tracker.md)). No other skill carries the heading: the helpers learn where the plan lives from their brief
-- no markdown file of a skill that works the tree, its references included, names an `Agent`, an assignee, `get_agent` or `guide`: those skills carry only a workflow (ADR-0117 in the archie repo)
-- no skill, manual page or README line speaks of a tool the Archie MCP server no longer lists, an operation's name called a server tool included: the server lists only `discover`, `execute_read` and `execute_write`, so a skill names the operation and the execute tool whose script runs it (ADR-0123 and ADR-0154 in the archie repo)
+- no markdown file of a skill uses the capitalised word "Archie", frontmatter, references and code fences included, since a skill names no app ([ADR 0027](../docs/adr/0027-the-flow-names-no-tracker.md)). The lowercase `/archie-*` names and `.archie/` pass, and so do the display names in `agents/openai.yaml`
 - `/archie-architect` links its `references/needs.md`, the list of what the flow needs from a skill that keeps plans
