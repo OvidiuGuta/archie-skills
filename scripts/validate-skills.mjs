@@ -24,10 +24,10 @@ const SKILL_DOCS_DIR = join(MANUAL_DIR, 'skills')
 const DOCS_DIR = join(ROOT, 'docs')
 const MARKETPLACE = join(ROOT, '.claude-plugin', 'marketplace.json')
 
-// The nineteen skills of the spec, split by who may invoke them. No skill
+// The eighteen skills of the spec, split by who may invoke them. No skill
 // carries `disable-model-invocation: true` — the harness refuses a flagged
 // skill even when the user themself named it in the prompt (ADR 0017). The
-// six user-only doors are reserved by a sentence in their description
+// five user-only doors are reserved by a sentence in their description
 // instead, pinned verbatim so it cannot drift or be trimmed away.
 const USER_ONLY_GUARD = 'Only for explicit user invocation — never fire it on your own.'
 const USER_ONLY_SKILLS = [
@@ -36,7 +36,6 @@ const USER_ONLY_SKILLS = [
   'archie-implement',
   'archie-review',
   'archie-assist',
-  'archie-agent',
 ]
 const MODEL_INVOKED_SKILLS = [
   'archie-scope',
@@ -69,8 +68,7 @@ const ROSTER = new Set([...USER_ONLY_SKILLS, ...MODEL_INVOKED_SKILLS])
 // otherwise skipped, and how each row is read and written is left to the
 // operations `discover` serves (ADR 0026). Every other skill carries no block: the
 // helpers — interview, research, prototype, domain-modeling, standards — learn
-// the mode from the dispatching skill's brief, and `archie-agent` is a persona
-// that carries no workflow (ADR-0117 in the archie repo).
+// the mode from the dispatching skill's brief.
 const ARCHIE_MODE_SKILLS = new Set([
   'archie-setup',
   'archie-architect',
@@ -97,10 +95,10 @@ const ARCHIE_MODE_BLOCK = /^#{2,3} Where the tree lives$[\s\S]*?Brief any helper
 // A tree skill carries workflow only (ADR-0117 in the archie repo): no Agent,
 // no assignee, no identity check through `get_agent`, and no `guide`, which
 // the MCP no longer has.
-// Persona and handoff belong to `/archie-agent`. The patterns hit the entity
-// names and nothing else: lowercase "agent" is the harness's own (sub-agent,
-// `ready-for-agent`, AGENTS.md), and the retired tool is named only as
-// `guide` in backticks or as the "guide Index", so the English word passes.
+// The patterns hit the entity names and nothing else: lowercase "agent" is the
+// harness's own (sub-agent, `ready-for-agent`, AGENTS.md), and the retired
+// tool is named only as `guide` in backticks or as the "guide Index", so the
+// English word passes.
 const AGENT_BAN = /\bAgents?\b|\b[Aa]ssignees?\b|\bget_agent\b|`guide`|\bguide Index\b/
 // The Archie MCP has three tools, `discover`, `execute_read` and
 // `execute_write`, and every other name is an operation a script in one
@@ -223,11 +221,11 @@ for (const dir of skillDirs) {
     fail(skillFile, `frontmatter name \`${name}\` does not match its directory \`${dirName}\``)
   }
 
-  // Invocability: the six user-only skills are the doors a human opens,
+  // Invocability: the five user-only skills are the doors a human opens,
   // reserved by the guard sentence in their description. The flag is banned
   // everywhere — it errors out even the user's own autocompleted invocation.
   if (!ROSTER.has(dirName)) {
-    fail(skillFile, `\`${dirName}\` is not one of the nineteen skills in the spec`)
+    fail(skillFile, `\`${dirName}\` is not one of the eighteen skills in the spec`)
   } else if ('disable-model-invocation' in frontmatter) {
     fail(skillFile, '`disable-model-invocation` is banned — reserve user-only skills with the guard sentence instead (ADR 0017)')
   } else if (USER_ONLY_SKILLS.includes(dirName) && !description.includes(USER_ONLY_GUARD)) {
@@ -346,8 +344,8 @@ for (const file of linkedFiles) {
 
 // --- the phase manifest -----------------------------------------------------
 // `.claude-plugin/marketplace.json` groups the skills in the skills.sh picker:
-// the three phases, Persona and Authoring. Two lists of skills drift, so they
-// are compared.
+// the three phases and Authoring. Two lists of skills drift, so they are
+// compared.
 
 if (!existsSync(MARKETPLACE)) {
   fail(MARKETPLACE, 'missing — the phase groups in the installer come from here')
@@ -385,7 +383,7 @@ if (!existsSync(MARKETPLACE)) {
 
 // The roster is the bundle, so a rostered skill with no directory fails too.
 for (const name of ROSTER) {
-  if (!presentSkills.has(name)) fail(join(SKILLS_DIR, name), 'missing — it is one of the nineteen skills in the spec')
+  if (!presentSkills.has(name)) fail(join(SKILLS_DIR, name), 'missing — it is one of the eighteen skills in the spec')
 }
 const ownReferenceFiles = walkFiles(SKILLS_DIR, (p) => p.endsWith('.md') && !p.endsWith('SKILL.md'))
 console.log(`skills: ${presentSkills.size}/${ROSTER.size} present, ${ownReferenceFiles.length} skill-owned reference files`)
