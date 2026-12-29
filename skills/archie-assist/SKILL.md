@@ -17,18 +17,18 @@ The steps below describe a plan kept in files under `.archie/`. A reference that
 
 When another skill keeps the plan, each file a step names is a part of the plan, and that skill finds its place. Write the headings, markers and lines exactly as given here, since the next step reads them. When a step says what is now true of the work, tell that skill; if it has no place for it, say so in the report and carry on. Tell any helper you dispatch where the plan lives.
 
-You are handed **one** reference — `3.2#1` or a path. Everything resolves from it: Epics are numbered directories nested under `.archie/`, so `3.2` is child `02` of child `03` of the root, `#1` is `tasks/01-<slug>.md` inside it, and the leaf's `spec.md` sits beside the `tasks/` folder.
+You are handed **one** reference — `3.2#1`, its key, or a path. Everything resolves from it: Epics are numbered directories nested under `.archie/`, so `3.2` is child `02` of child `03` of the root, `#1` is `tasks/01-<slug>.md` inside it, and the leaf's `spec.md` sits beside the `tasks/` folder; a `## Spec` section in the Epic's own text is that same Spec.
 
 No `.archie/`, and no other skill keeping the plan, is a repo that has never been planned. Say so and name `/archie-architect`, which walks the planning steps from scoping through to Tasks.
 
-Read the task file — its demoable outcome, its acceptance criteria, its `Blocked by` line and its `Label` — and the leaf's `spec.md`. In Archie the edges are its `blocks` edges.
+Read the task file — its demoable outcome, its acceptance criteria, its `Label`, and its blocking edges, every Task it is recorded as waiting on, in files its `Blocked by` line — and the leaf's `spec.md`.
 
 Two gates:
 
-- **The blocking edges are met.** Every Task on `Blocked by` is `done`.
+- **The blocking edges are met.** Every one of those Tasks is `done`.
 - **The label is `ready-for-human`.** A `ready-for-agent` Task halts here and names `/archie-implement`. Any other value, and a task file with no `Label` line, halts and names what it found.
 
-Then set `Status:` to `in-progress` (group `in-progress`).
+The Task is now **in progress**, which in files is its `Status: in-progress` line.
 
 ## 2. Derive the path now, at guide time
 
@@ -58,9 +58,9 @@ Grade every acceptance criterion **verified** or **unverified**, and say what co
 
 A criterion unverified because a step did not take is **one trip back to step 3 for that step alone**, then check again. What is still unverified after that travels into the report as it is.
 
-## 5. Set the status and report once
+## 5. Say where it stands and report once
 
-Set `Status:` to `ready-for-review` (group `in-progress`). `done` is the user's word and only the user writes it.
+The Task is now **ready for review**, which in files is its `Status: ready-for-review` line. `done` is the user's word and only the user writes it.
 
 ```md
 _Assisted:_ {Task reference} — {Task title}

@@ -1,6 +1,6 @@
 ---
 name: archie-pr
-description: Writing a PR's title and body — Summary, Evidence, Merge Danger — then opening it, or refreshing an open one after its code changed. Use whenever a PR is opened or updated in a repo set up for Archie, one whose AGENTS.md carries a `## Project facts` section or that has an `.archie/` folder. Opened by /archie-implement, refreshed after every /archie-review fix round.
+description: Writing a PR's title and body — Summary, Evidence, Merge Danger — then opening it, or refreshing an open one after its code changed. Use whenever a PR is opened or updated in a repo whose AGENTS.md carries a `## Project facts` section or that has an `.archie/` folder. Opened by /archie-implement, refreshed after every /archie-review fix round.
 ---
 
 # PR
@@ -20,8 +20,8 @@ When another skill keeps the plan, each file a step names is a part of the plan,
 Read off the repo and the caller:
 
 - **The PR.** The branch's open PR means a **refresh**; none means an **open**, against `main` unless the caller names a base.
-- **The reference**, when the caller names a Task or Epic. Epics are numbered directories under `.archie/`, so `3.2` is child `02` of child `03` of the root, and its Tasks are `tasks/NN-<slug>.md` inside it. No reference makes this an **ad-hoc** PR: it has no plan, so look for no skill that keeps plans, and use the terms the repo has.
-- **The language.** The terms in `CONTEXT.md` — in Archie, the Project's term Notes. Name things the way the glossary does.
+- **The reference**, when the caller names a Task or Epic: `3.2#1` or `3.2`, or its key. Epics are numbered directories under `.archie/`, so `3.2` is child `02` of child `03` of the root, and its Tasks are `tasks/NN-<slug>.md` inside it. No reference makes this an **ad-hoc** PR: it has no plan, so look for no skill that keeps plans, and use the terms the repo has.
+- **The language.** The terms in `CONTEXT.md`. Name things the way the glossary does.
 
 Done when you know open or refresh, the reference or ad-hoc, and the base.
 

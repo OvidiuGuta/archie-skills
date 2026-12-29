@@ -21,7 +21,7 @@ The steps below describe a plan kept in files under `.archie/`. A reference that
 
 When another skill keeps the plan, each file a step names is a part of the plan, and that skill finds its place. Write the headings, markers and lines exactly as given here, since the next step reads them. When a step says what is now true of the work, tell that skill; if it has no place for it, say so in the report and carry on. Tell any helper you dispatch where the plan lives.
 
-**Handed a Task reference (`3.2#1`) or its path**, everything resolves from it: Epics are numbered directories nested under `.archie/`, so `3.2` is child `02` of child `03` of the root, and `#1` is `tasks/01-<slug>.md` inside it. The **task file**'s demoable outcome and acceptance criteria are what the outer loop asserts; the leaf's **`spec.md`** beside it carries the seam and the Implementation Decisions the task file's `Builds:` line names. Read both before writing anything, including the task file's `Integration:` line, which says whether the seam is yours. If the Spec carries a `## Prototype` section, read the artifact it names too — it is authoritative for what is on the screen, and the Spec deliberately does not repeat it. In Archie a prototype is an html Asset on the Epic.
+**Handed a Task reference (`3.2#1`, or its key) or its path**, everything resolves from it: Epics are numbered directories nested under `.archie/`, so `3.2` is child `02` of child `03` of the root, and `#1` is `tasks/01-<slug>.md` inside it. The **task file**'s demoable outcome and acceptance criteria are what the outer loop asserts; the leaf's **`spec.md`** beside it, or the `## Spec` section in its Epic's own text, carries the seam and the Implementation Decisions the task file's `Builds:` line names. Read both before writing anything, including the task file's `Integration:` line, which says whether the seam is yours. If the Spec carries a `## Prototype` section, read the artifact it names too — it is authoritative for what is on the screen, and the Spec deliberately does not repeat it.
 
 **Handed findings as well — an orchestrator's criteria check or a review's — you are the fix round.** The tests and the code already exist, so the loops narrow to each finding: go red on the behaviour the finding names, fix it, and take the suite green again. Steps 5 and 6 run in full — the gates are exactly what a fix can break — and step 2's one-integration-test rule already holds, so a finding about a missing or misplaced one is fixed by moving or writing that test rather than adding a second.
 
@@ -29,7 +29,7 @@ When another skill keeps the plan, each file a step names is a part of the plan,
 
 Then read the code the change lands in, and the tests nearest it. New tests match the house style around them rather than importing yours.
 
-Read **`STANDARDS.md`** — or whichever coding-standards file `AGENTS.md` links, in a repo Archie did not set up. Its rules bind every line you write, and they are the same rules `/archie-review` grades this change against, so a rule read here is a review round you do not spend. A repo with neither has no standards, and the file stays on disk in Archie mode.
+Read **`STANDARDS.md`** — or, in a repo without one, whichever coding-standards file `AGENTS.md` links. Its rules bind every line you write, and they are the same rules `/archie-review` grades this change against, so a rule read here is a review round you do not spend. Standards stay in the repo wherever the plan lives, so a repo with neither has none.
 
 ## 2. Outer loop: go red at the seam
 

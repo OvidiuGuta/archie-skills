@@ -19,11 +19,11 @@ The steps below describe a plan kept in files under `.archie/`. A reference that
 
 When another skill keeps the plan, each file a step names is a part of the plan, and that skill finds its place. Write the headings, markers and lines exactly as given here, since the next step reads them. When a step says what is now true of the work, tell that skill; if it has no place for it, say so in the report and carry on. Tell any helper you dispatch where the plan lives.
 
-**Handed a Task reference (`3.2#1`) or its path**, everything resolves from it: Epics are numbered directories nested under `.archie/`, so `3.2` is child `02` of child `03` of the root, and `#1` is `tasks/01-<slug>.md` inside it.
+**Handed the leaf's closing Task**, by reference (`3.2#1`, or its key) or by path, everything resolves from it: Epics are numbered directories nested under `.archie/`, so `3.2` is child `02` of child `03` of the root, and `#1` is `tasks/01-<slug>.md` inside it.
 
-Read the leaf's **`spec.md`** in full — its `User Stories` are the claim you test, and its `Testing Decisions` name the seam and the prior art your tests match. Read every **task file** beside it for the acceptance criteria each Task landed. In Archie the reference is the leaf's closing Task. Then read the repo's existing tests at that seam: they are both the house style and, often, coverage you are about to duplicate.
+Read the leaf's **`spec.md`**, or the `## Spec` section in its Epic's own text, in full — its `User Stories` are the claim you test, and its `Testing Decisions` name the seam and the prior art your tests match. Read every **task file** beside it for the acceptance criteria each Task landed. Then read the repo's existing tests at that seam: they are both the house style and, often, coverage you are about to duplicate.
 
-Read **`STANDARDS.md`** — or whichever coding-standards file `AGENTS.md` links, in a repo Archie did not set up. Its rules bind every line you write, including what "integration test" means in this repo, and they are the same rules `/archie-review` grades this change against. A repo with neither has no standards, and the file stays on disk in Archie mode.
+Read **`STANDARDS.md`** — or, in a repo without one, whichever coding-standards file `AGENTS.md` links. Its rules bind every line you write, including what "integration test" means in this repo, and they are the same rules `/archie-review` grades this change against. Standards stay in the repo wherever the plan lives, so a repo with neither has none.
 
 **No seam** — the Spec marked it not-applicable, or there is no integration harness — and this Task should not exist. Say so and stop.
 
@@ -54,7 +54,7 @@ Find the repo's lint, typecheck, test and build commands — `AGENTS.md`, the pa
 
 ## 5. Report
 
-In Archie, set the closing Task's `Status:` to `ready-for-review` (group `in-progress`) first: the board says the leaf is proved whether or not an orchestrator is in the room.
+The closing Task is now **ready for review**, which in files is said and not written. Say it before you report, so it holds whether or not an orchestrator is in the room.
 
 ```md
 _Verified:_ {the leaf reference and title}

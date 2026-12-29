@@ -24,7 +24,7 @@ The input is one of three:
 
 - **A PR** — the diff is `gh pr diff <number>`, measured against the PR's base.
 - **The current branch** — the diff is `git diff $(git merge-base main HEAD)` plus the untracked files `git status --porcelain` lists.
-- **An Epic reference** (`3.2`, resolved down the numbered directories under `.archie/`) — the diff is the branch-or-PR diff above; the Epic adds the contracts, the leaf's `spec.md` and its `tasks/*.md`, which is what turns the Spec axis on. In Archie the reference is the leaf's key.
+- **An Epic reference** (`3.2`, resolved down the numbered directories under `.archie/`, or its key) — the diff is the branch-or-PR diff above; the Epic adds the contracts, the leaf's `spec.md`, or the `## Spec` section in the Epic's own text, and its `tasks/*.md`, which is what turns the Spec axis on.
 
 A PR or a branch handed over on its own has no plan, so look for no skill that keeps plans.
 
@@ -52,9 +52,9 @@ The **grade** has two tiers, per axis and overall: 🟢 **mergeable** when no �
 
 Both go out **through the sub-agent tool**, so neither pollutes the other's context. Without an Epic, only Standards goes out, and the header says the Spec axis was skipped and why. Each briefing file below is the whole of its axis's discipline, so each prompt opens with: **read your briefing file in full before reviewing — it carries your rules, your severities and your report format.**
 
-**The Spec sub-agent's prompt** carries the diff command, the paths to `spec.md` and the task files, and the path to [`references/spec-review.md`](references/spec-review.md). In Archie it carries the Spec and the Task bodies as text, with the leaf's closing Task named as such, since the briefing reads `Integration:` lines.
+**The Spec sub-agent's prompt** carries the diff command, the paths to `spec.md` and the task files, and the path to [`references/spec-review.md`](references/spec-review.md). With no file to point at, it carries the Spec and every Task as text in place of the paths: each one whole, under its own reference, because the axis quotes contract lines and reads `Integration:` lines off them.
 
-**The Standards sub-agent's prompt** carries the diff command, the repo's own standards files — `STANDARDS.md` first, then `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` — and the path to [`references/standards-review.md`](references/standards-review.md). Those files stay on disk in Archie mode.
+**The Standards sub-agent's prompt** carries the diff command, the repo's own standards files — `STANDARDS.md` first, then `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` — and the path to [`references/standards-review.md`](references/standards-review.md). Those are files in the repo wherever the plan lives.
 
 **On a re-review, both prompts also carry** the memory, the since-diff command and the path to [`references/re-review.md`](references/re-review.md), read in full the same way. With the Spec axis skipped, the Standards axis carries forward every earlier finding.
 
@@ -66,7 +66,7 @@ With a PR in play, once both axes return, read the user's comments on it yoursel
 
 Once both axes return with a new 🔴, dispatch **one** verifier sub-agent through the sub-agent tool. With none, skip this step.
 
-**Its prompt** carries the diff command, the path to [`references/blocker-check.md`](references/blocker-check.md) with the same read-in-full opening as the axes, and every new 🔴 from both axes as three parts: its **claim** with its `file:line`, its **quoted line**, and its **named failure**. Nothing else from the axes goes in — no Suggestions, and none of their reasoning — because a verifier handed the argument tends to agree with it. In Archie mode, the quoted line's source goes in as text, as it did for the Spec axis. On a re-review it also carries the since-diff command.
+**Its prompt** carries the diff command, the path to [`references/blocker-check.md`](references/blocker-check.md) with the same read-in-full opening as the axes, and every new 🔴 from both axes as three parts: its **claim** with its `file:line`, its **quoted line**, and its **named failure**. Nothing else from the axes goes in — no Suggestions, and none of their reasoning — because a verifier handed the argument tends to agree with it. When the Spec axis got its contracts as text, the Spec or Task a line is quoted from goes in as text too. On a re-review it also carries the since-diff command.
 
 A `[pr]` 🔴 is the user's own word, and a still-open earlier 🔴 was checked when first raised: both stand without the verifier.
 
