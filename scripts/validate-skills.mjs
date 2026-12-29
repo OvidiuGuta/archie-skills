@@ -54,22 +54,13 @@ const MODEL_INVOKED_SKILLS = [
 ]
 const ROSTER = new Set([...USER_ONLY_SKILLS, ...MODEL_INVOKED_SKILLS])
 
-// Archie mode. A skill that touches the tree carries a `Where the tree lives`
-// block whose heading, first sentence and binding paragraph are pinned
-// verbatim, the way the guard sentence is, so the switch cannot drift between
-// copies (ADR 0011). The first sentence has the session work out where it
-// plans by judgement: a Task key settles the Project, and otherwise the
-// reference, the folder, the conversation and the Index's Projects decide,
-// with `get_project` for a full description and the human asked when unsure
-// (ADR-0129 in the archie repo). The paragraph after it maps the tree's files
-// onto Tasks, and the binding paragraph binds every Type, Label and Status a
-// step names by its description: a Type or Label with none fitting stops the
-// skill, a Status falls back to the only one in the step's group and is
-// otherwise skipped, and how each row is read and written is left to the
-// operations `discover` serves (ADR 0026). Every other skill carries no block: the
-// helpers — interview, research, prototype, domain-modeling, standards — learn
-// the mode from the dispatching skill's brief.
-const ARCHIE_MODE_SKILLS = new Set([
+// The plan block. A skill that works with a plan carries a `Where the plan
+// lives` block saying where that plan is kept: files under `.archie/`, unless
+// another installed skill keeps it (ADR 0027). The whole block is pinned here,
+// heading included, so no copy can drift (ADR 0011). Every other skill carries
+// no block: the helpers, such as interview, research and prototype, learn where
+// the plan lives from the brief of the skill that dispatches them.
+const PLAN_SKILLS = new Set([
   'archie-architect',
   'archie-scope',
   'archie-to-spec',
@@ -82,15 +73,13 @@ const ARCHIE_MODE_SKILLS = new Set([
   'archie-pr',
   'archie-review',
 ])
-const ARCHIE_MODE_HEADING = /^#{2,3} Where the tree lives$/m
-const ARCHIE_MODE_SWITCH =
-  'You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project\'s full description, and when they leave you unsure, ask the human.'
-const ARCHIE_MODE_BINDING =
-  "Every Type, Label and Status a step names binds to a row of the human's flows by its description. A Type or Label binds to the one whose description fits; with none, stop and name `/archie-setup`, since nothing is created without it. A Status binds to the one whose description fits the move, or else to the only Status in the group the step names beside it; with neither, skip the move and say so in the report, since the work reads its state off content. With several fitting, ask the human in one line. The operations the Archie MCP server's `discover` serves say how each row is read and written. Brief any helper you dispatch or invoke with the mode."
-// The block runs from its heading to the end of the binding paragraph. Every
-// copy must read the same, so the sentences between the pinned ones, the
-// mapping paragraph among them, cannot drift either.
-const ARCHIE_MODE_BLOCK = /^#{2,3} Where the tree lives$[\s\S]*?Brief any helper you dispatch or invoke with the mode\./m
+const PLAN_HEADING = /^#+ Where the plan lives$/m
+const PLAN_BLOCK = `### Where the plan lives
+
+The steps below describe a plan kept in files under \`.archie/\`. A reference that resolves there stays there. For any other plan, look for an installed skill whose description says it keeps plans for any work, load it, and ask whether this work is its own. Yes keeps the plan there, no keeps it in files; when it is unsure, or several say yes, ask the human. With no such skill, the plan is in files. Terms and ADRs follow the same rule on their own: they stay in the repo when it has any.
+
+When another skill keeps the plan, each file a step names is a part of the plan, and that skill finds its place. Write the headings, markers and lines exactly as given here, since the next step reads them. When a step says what is now true of the work, tell that skill; if it has no place for it, say so in the report and carry on. Tell any helper you dispatch where the plan lives.`
+
 // A tree skill carries workflow only (ADR-0117 in the archie repo): no Agent,
 // no assignee, no identity check through `get_agent`, and no `guide`, which
 // the MCP no longer has.
@@ -110,7 +99,6 @@ const STALE_MCP_TOOL = /MCP server's `(?!(?:discover|execute_read|execute_write)
 // nothing else points at it, so without the link it is never read.
 const NEEDS_LIST = 'references/needs.md'
 
-let firstArchieModeBlock = null
 const failures = []
 const warnings = []
 const fail = (file, problem) => failures.push(`${rel(file)}: ${problem}`)
@@ -232,26 +220,18 @@ for (const dir of skillDirs) {
     fail(skillFile, `user-only skill's description is missing the guard sentence \`${USER_ONLY_GUARD}\``)
   }
 
-  // The Archie-mode block: pinned in the skills that touch the tree, and
-  // absent from every other skill.
-  const hasHeading = ARCHIE_MODE_HEADING.test(body)
-  if (ARCHIE_MODE_SKILLS.has(dirName)) {
-    if (!hasHeading) fail(skillFile, 'missing the `Where the tree lives` heading')
-    if (!body.includes(ARCHIE_MODE_SWITCH)) {
-      fail(skillFile, `Archie-mode block is missing its first sentence \`${ARCHIE_MODE_SWITCH}\``)
+  // The plan block: verbatim in the skills that work with a plan, and absent
+  // from every other skill. The blank lines around it are part of the match, so
+  // a sentence added to its end fails too.
+  const hasPlanHeading = PLAN_HEADING.test(body)
+  if (!PLAN_SKILLS.has(dirName)) {
+    if (hasPlanHeading) {
+      fail(skillFile, 'carries a `Where the plan lives` block, but is not a skill that works with a plan (`PLAN_SKILLS` in this script)')
     }
-    if (!body.split(/\n\n/).some((paragraph) => paragraph.trim() === ARCHIE_MODE_BINDING)) {
-      fail(skillFile, 'Archie-mode block is missing its binding paragraph, verbatim and on its own (`ARCHIE_MODE_BINDING` in this script)')
-    }
-    const block = ARCHIE_MODE_BLOCK.exec(body)?.[0]
-    if (block) {
-      firstArchieModeBlock ??= { skill: dirName, text: block }
-      if (block !== firstArchieModeBlock.text) {
-        fail(skillFile, `Archie-mode block differs from \`${firstArchieModeBlock.skill}\`'s copy`)
-      }
-    }
-  } else if (hasHeading) {
-    fail(skillFile, 'carries a `Where the tree lives` block, but is not a skill that works the tree (`ARCHIE_MODE_SKILLS` in this script)')
+  } else if (!hasPlanHeading) {
+    fail(skillFile, 'missing the `Where the plan lives` block')
+  } else if (!body.includes(`\n\n${PLAN_BLOCK}\n\n`)) {
+    fail(skillFile, '`Where the plan lives` block differs from the pinned text (`PLAN_BLOCK` in this script)')
   }
 
   // The link check below fails a link to a missing file, so pinning the link
@@ -317,7 +297,7 @@ for (const file of linkedFiles) {
   // frontmatter and fences included: a banned name anywhere in it is read by
   // the model.
   const owner = relative(SKILLS_DIR, file).split('/')[0]
-  if (file.startsWith(SKILLS_DIR) && ARCHIE_MODE_SKILLS.has(owner)) {
+  if (file.startsWith(SKILLS_DIR) && PLAN_SKILLS.has(owner)) {
     readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
       const banned = AGENT_BAN.exec(line)?.[0]
       if (banned) fail(file, `line ${index + 1} names \`${banned.replaceAll('`', '')}\`; a workflow skill carries no Agent, assignee, \`get_agent\` or \`guide\` (ADR-0117 in the archie repo)`)

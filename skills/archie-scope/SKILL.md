@@ -17,13 +17,11 @@ You settle the **what**. How it gets built is `/archie-design`'s, on a leaf, aft
 
 ## 1. Open the Epic
 
-### Where the tree lives
+### Where the plan lives
 
-You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project's full description, and when they leave you unsure, ask the human. The `get_index` operation returns the Index, and `get_project` one Project, both run from a script in the Archie MCP server's `execute_read`. When no Project fits, or there is no Archie connection, the tree lives on files, as the steps below describe.
+The steps below describe a plan kept in files under `.archie/`. A reference that resolves there stays there. For any other plan, look for an installed skill whose description says it keeps plans for any work, load it, and ask whether this work is its own. Yes keeps the plan there, no keeps it in files; when it is unsure, or several say yes, ask the human. With no such skill, the plan is in files. Terms and ADRs follow the same rule on their own: they stay in the repo when it has any.
 
-In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers, and in Archie each file is part of a Task: `epic.md` is the Epic's body, `spec.md` its `## Spec` section with the Spec's headings one level down, a task file a Task's body, a child directory a child Epic, `Blocked by` the Task's `blocks` edges, and a research finding a Note linked to the Epic.
-
-Every Type, Label and Status a step names binds to a row of the human's flows by its description. A Type or Label binds to the one whose description fits; with none, stop and name `/archie-setup`, since nothing is created without it. A Status binds to the one whose description fits the move, or else to the only Status in the group the step names beside it; with neither, skip the move and say so in the report, since the work reads its state off content. With several fitting, ask the human in one line. The operations the Archie MCP server's `discover` serves say how each row is read and written. Brief any helper you dispatch or invoke with the mode.
+When another skill keeps the plan, each file a step names is a part of the plan, and that skill finds its place. Write the headings, markers and lines exactly as given here, since the next step reads them. When a step says what is now true of the work, tell that skill; if it has no place for it, say so in the report and carry on. Tell any helper you dispatch where the plan lives.
 
 Nothing about this Epic is written to disk until the user's call in step 4: a session can be an idea being tested or a question being asked, and it becomes work only when the user says so. Hold the Epic in the session until then.
 
@@ -50,7 +48,7 @@ Nothing about this Epic is written to disk until the user's call in step 4: a se
 
 `## Decisions` is **always written**, because its presence is what marks this Epic as scoped. `Research` appears only when the session took the research exit. `Children` appears only on a Split Epic; a Specified Epic has `spec.md` and `tasks/` beside this file instead. In Archie the children are child Epics in build order, so the body carries no `Children` list.
 
-**An Epic reference** (`3.2`, or a root's slug) — resolve it down the numbered directories and open that Epic. A reference that does not resolve stops the session and goes to the user.
+**An Epic reference** (`3.2`, or a root's slug) — resolve it down the numbered directories and open that Epic. One that does not resolve there is offered to the skill that keeps plans; when no skill holds it, the session stops and it goes to the user.
 
 An Epic that is already **Split** is not the one to scope: name its children's states and ask which to open. An Epic that already carries a `spec.md` has had its session; re-running here means **re-scoping**, in `references/reshaping.md`.
 
