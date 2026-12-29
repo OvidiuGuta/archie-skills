@@ -5,13 +5,19 @@ description: Build and sharpen a project's domain model — pin down domain term
 
 # Domain modeling
 
-Actively build and sharpen the domain model as the design happens. This is the active discipline — challenging terms, keeping the model and the code in agreement, and writing things down the moment they crystallise. Merely *reading* `CONTEXT.md` for vocabulary is not this skill; that is a one-line habit any skill can have.
+Actively build and sharpen the domain model as the design happens. This is the active discipline — challenging terms, keeping the model and the code in agreement, and writing things down the moment they crystallise. Merely *reading* the glossary for vocabulary is not this skill; that is a one-line habit any skill can have.
 
-Two destinations, disjoint, so nothing is written twice: a **domain term** goes to `CONTEXT.md`, and a **decision clearing the ADR bar** goes to `docs/adr/`. Read [`references/CONTEXT-FORMAT.md`](./references/CONTEXT-FORMAT.md) and [`references/ADR-FORMAT.md`](./references/ADR-FORMAT.md) for the shape of each. Anything settled that is neither is the caller's to keep.
-
-Create both **lazily** — the first term and the first ADR bring their file into existence. A repo that never needed either does not carry an empty one.
+Two destinations, disjoint, so nothing is written twice: a **domain term** goes to the glossary, and a **decision clearing the ADR bar** becomes an ADR. Read [`references/CONTEXT-FORMAT.md`](./references/CONTEXT-FORMAT.md) and [`references/ADR-FORMAT.md`](./references/ADR-FORMAT.md) for the shape of each. Anything settled that is neither is the caller's to keep.
 
 **Write as it resolves, never at the end.** A conversation is not storage: a term or a decision still sitting in the transcript when the session closes is one nobody recorded.
+
+## Where terms and ADRs are kept
+
+Find the home of the glossary and the home of the ADRs once per session, before the first read, then read, challenge and write there. Check each on its own: one can be in the repo and the other not, and where a plan is kept decides neither.
+
+1. **The repo has some** — it is the home, and new ones join them. A `CONTEXT.md` or a glossary under another name counts, and so do ADRs in `docs/adr/` or any other folder.
+2. **The repo has none** — look for an installed skill whose description says it keeps plans for any work, load it, and ask whether this project's terms, or its ADRs, are its own. Yes makes it the home: it finds the place for each one, and the references above still give the shape. When it is unsure, or several say yes, ask the user.
+3. **No such skill, or it says no** — the repo is the home, `CONTEXT.md` for terms and `docs/adr/` for ADRs. Create each **lazily**, when its first entry resolves, so a repo that never needed one carries no empty file.
 
 ## Terms
 
@@ -42,12 +48,12 @@ A decision that will not fit in one line needed its reasoning, which means it cl
 
 When the decision touches ground an ADR already covers, whether it sharpens or reverses decides the shape — see [`references/ADR-FORMAT.md`](./references/ADR-FORMAT.md).
 
-**A decision contradicting an existing ADR earns an interruption.** Name the ADR and what it decided, say what the contradiction is, and settle whether the old decision is being sharpened or reversed before anything is written. A skill that noticed the conflict hands it here rather than resolving it, so the choice between amending in place and superseding is made once, by whoever is about to write the file.
+**A decision contradicting an existing ADR earns an interruption.** Name the ADR and what it decided, say what the contradiction is, and settle whether the old decision is being sharpened or reversed before anything is written. A skill that noticed the conflict hands it here rather than resolving it, so the choice between amending in place and superseding is made once, by whoever is about to write it.
 
 ## Say what you wrote
 
-One line, as you write it, so the durable record is visible while the session runs rather than discovered afterwards:
+One line, as you write it, so the durable record is visible while the session runs rather than discovered afterwards. Each term and each ADR carries where it was written, a path in the repo or its place in the skill that keeps it:
 
 ```md
-_Recorded:_ **Order** in `CONTEXT.md` · ADR-0007 event-sourced orders.
+_Recorded:_ **Order** in `CONTEXT.md` · ADR-0007 event-sourced orders in `docs/adr/0007-event-sourced-orders.md`.
 ```

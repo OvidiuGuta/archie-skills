@@ -1,6 +1,6 @@
 # `CONTEXT.md`
 
-One `CONTEXT.md` at the repo root, and one only. Two competing glossaries in a single repo is the failure mode: there is no context map and no per-package glossary. Create the file when the first term resolves.
+In the repo, one `CONTEXT.md` at the root, and one only. Two competing glossaries in a single repo is the failure mode: there is no context map and no per-package glossary, and a term joins the glossary the repo already has, whatever its name.
 
 ```md
 # {Context name}
