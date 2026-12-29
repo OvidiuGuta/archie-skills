@@ -9,6 +9,8 @@ Planning is four steps, each ending on a user sign-off: **scope** the what, writ
 
 Read [`references/epic-tree.md`](./references/epic-tree.md) first. It fixes the tree on disk, the reference syntax and the literal markers the routing table below reads.
 
+**Asked whether a setup fits this flow**, or what the flow needs from a skill that keeps plans, read [`references/needs.md`](./references/needs.md) instead, answer from it, and stop: that question runs no planning step.
+
 **One interview per invocation, two when the user takes the offer.** A step that holds one — `/archie-scope`, `/archie-design` — carries its own synthesis to the end of the same session rather than handing it to a window that would read it off a file, so the four steps run as two sessions: scope and Spec, then design and Tasks. After a specify, `/archie-scope` offers to run the design inline too, so a clear Epic plans in one session. That chaining is the step's own, stated in its hand-off; you dispatch one step and read the state again afterwards.
 
 You hold no discipline of your own. Every judgement below belongs to the step you dispatch, and each step is also callable directly by name when the user already knows which one they want.

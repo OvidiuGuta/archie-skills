@@ -52,6 +52,8 @@ flowchart LR
   SU["/archie-setup"] --> F[/"AGENTS.md facts block<br/>CLAUDE.md importing it<br/>STANDARDS.md seeded from the baseline<br/>.archie/ committed, not ignored"/]
 ```
 
+When another installed skill keeps your plans, ask `/archie-architect does my setup fit the flow?` to find out whether it has a place for everything the flow needs.
+
 **Planning** — HITL, one Epic at a time, one interview per session unless the work is clear enough to design inline. `/archie-architect` is the door: it resolves a reference like `3.2`, reads which step that Epic is at off its own files, announces it, and runs that one.
 
 ```mermaid

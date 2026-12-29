@@ -40,4 +40,4 @@ Every Type, Label and Status a step names binds to a row of the human's flows by
 
 ## Checking it
 
-In a session, a connected harness lists an `archie` server and its three tools: `discover`, `execute_read` and `execute_write`. `/archie-setup` checks for it, and gives the lines above when it is missing.
+In a session, a connected harness lists an `archie` server and its three tools: `discover`, `execute_read` and `execute_write`.

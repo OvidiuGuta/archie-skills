@@ -70,7 +70,6 @@ const ROSTER = new Set([...USER_ONLY_SKILLS, ...MODEL_INVOKED_SKILLS])
 // helpers — interview, research, prototype, domain-modeling, standards — learn
 // the mode from the dispatching skill's brief.
 const ARCHIE_MODE_SKILLS = new Set([
-  'archie-setup',
   'archie-architect',
   'archie-scope',
   'archie-to-spec',
@@ -106,9 +105,10 @@ const AGENT_BAN = /\bAgents?\b|\b[Aa]ssignees?\b|\bget_agent\b|`guide`|\bguide I
 // server's tools, or of a server tool by an operation's name, was written to
 // the retired surface.
 const STALE_MCP_TOOL = /MCP server's `(?!(?:discover|execute_read|execute_write)`)[a-z_]+`|\bserver's (?:own )?tools\b/
-// `/archie-setup` walks the skills' needs list in its own reference, and
-// reports how each need binds to the human's flows.
-const SETUP_BINDINGS = 'references/bindings.md'
+// What the flow needs from a skill that keeps plans, in neutral words.
+// `/archie-architect` reads it when asked whether a setup fits (ADR 0027), and
+// nothing else points at it, so without the link it is never read.
+const NEEDS_LIST = 'references/needs.md'
 
 let firstArchieModeBlock = null
 const failures = []
@@ -256,8 +256,8 @@ for (const dir of skillDirs) {
 
   // The link check below fails a link to a missing file, so pinning the link
   // pins the file too.
-  if (dirName === 'archie-setup' && !relativeLinksIn(body).some((href) => href.replace(/^\.\//, '') === SETUP_BINDINGS)) {
-    fail(skillFile, `does not link \`${SETUP_BINDINGS}\`, so the bindings report has no needs list`)
+  if (dirName === 'archie-architect' && !relativeLinksIn(body).some((href) => href.replace(/^\.\//, '') === NEEDS_LIST)) {
+    fail(skillFile, `does not link \`${NEEDS_LIST}\`, so nothing says what the flow needs from a skill that keeps plans`)
   }
 
   // agents/openai.yaml, for parity with the bundle this one replaces.
