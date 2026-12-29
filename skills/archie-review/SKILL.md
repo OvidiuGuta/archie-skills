@@ -124,7 +124,9 @@ Done when the user has named the findings in their words, or declined the round.
 
 One engineer sub-agent, dispatched through the sub-agent tool, running `/archie-tdd`, so the fix is driven by a test and re-runs the gates. A finding with no behaviour to drive, like a rename or a missing type, is a fix it makes without a test.
 
-Its brief carries two things: **where the plan lives**, as step 1 settled it, or that there is none; and the **exit criteria**, the complete list of what must be true once the fix lands, and nothing else. One entry per accepted finding — its `file:line`, the behaviour expected there, and what proves it. Paths and code belong here, unlike a Task's acceptance criteria, because the engineer is repairing a named line rather than building an outcome.
+Its brief carries two things: **where the plan lives**, as step 1 settled it, or that there is none, and the **exit criteria**.
+
+The exit criteria are the complete list of what must be true once the fix lands, one entry per accepted finding — its `file:line`, the behaviour expected there, and what proves it. Paths and code belong here, unlike a Task's acceptance criteria, because the engineer is repairing a named line rather than building an outcome.
 
 Done when the brief says where the plan lives, or that there is none, and every accepted finding has an entry the engineer can check itself against.
 
@@ -145,7 +147,7 @@ An Epic run invokes you inline on its Epic and its draft PR, with nobody there t
 
 1. **Review.** Run steps 1 to 5. On the run's second pass, step 1 finds the first pass's comment, so it is a re-review, and that comment's drops carry forward as dismissed.
 2. **Triage, in place of step 6.** Drop a finding only when it is **wrong**, a fact you can check: its quoted contract line does not say what the finding claims, the failure it names cannot happen on the path it gives, or it asks for something no contract or standard asks for. Every other finding, 🔴 and 🟠 alike, is kept — disagreeing with its wording or weight keeps it in.
-3. **Comment.** Post the step 5 report and the triage with `gh pr comment`, an empty list left out. Each kept finding is written as its **exit criterion**, as step 7 describes, so the run briefs its engineer with this list as it stands:
+3. **Comment.** Post the step 5 report and the triage with `gh pr comment`, an empty list left out. Each kept finding is written as its **exit criterion**, as step 7 describes, so the run can put this list in its engineer's brief unchanged:
 
 ```md
 {the step 5 report}
