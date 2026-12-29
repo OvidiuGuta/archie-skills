@@ -19,7 +19,7 @@ Slice it into children on **mechanical** lines: sequence, surface, one deployabl
 
 ## Editing the tree
 
-The tree is a hypothesis, so children can be added, deleted, reordered or further split at any time, in this session or a later one.
+The tree is a hypothesis, so children can be added, deleted, reordered or further split at any time, in this session or a later one. An added child is **in planning** like the others, and after any change to the order each child waits for the one now before it, said and written as step 5 has it.
 
 **A Specified child is different.** Reordering it, or changing its scope, means the siblings scoped around it may no longer hold. Say so explicitly before touching it:
 

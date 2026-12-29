@@ -15,17 +15,15 @@ The only file in the tree you write is `spec.md`, and you write two of its secti
 
 ## 1. Open the Epic
 
-### Where the tree lives
+### Where the plan lives
 
-You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project's full description, and when they leave you unsure, ask the human. The `get_index` operation returns the Index, and `get_project` one Project, both run from a script in the Archie MCP server's `execute_read`. When no Project fits, or there is no Archie connection, the tree lives on files, as the steps below describe.
+The steps below describe a plan kept in files under `.archie/`. A reference that resolves there stays there. For any other plan, look for an installed skill whose description says it keeps plans for any work, load it, and ask whether this work is its own. Yes keeps the plan there, no keeps it in files; when it is unsure, or several say yes, ask the human. With no such skill, the plan is in files. Terms and ADRs follow the same rule on their own: they stay in the repo when it has any.
 
-In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers, and in Archie each file is part of a Task: `epic.md` is the Epic's body, `spec.md` its `## Spec` section with the Spec's headings one level down, a task file a Task's body, a child directory a child Epic, `Blocked by` the Task's `blocks` edges, and a research finding a Note linked to the Epic.
-
-Every Type, Label and Status a step names binds to a row of the human's flows by its description. A Type or Label binds to the one whose description fits; with none, stop and name `/archie-setup`, since nothing is created without it. A Status binds to the one whose description fits the move, or else to the only Status in the group the step names beside it; with neither, skip the move and say so in the report, since the work reads its state off content. With several fitting, ask the human in one line. The operations the Archie MCP server's `discover` serves say how each row is read and written. Brief any helper you dispatch or invoke with the mode.
+When another skill keeps the plan, each file a step names is a part of the plan, and that skill finds its place. Write the headings, markers and lines exactly as given here, since the next step reads them. When a step says what is now true of the work, tell that skill; if it has no place for it, say so in the report and carry on. Tell any helper you dispatch where the plan lives.
 
 The Epic is the one the session in context just scoped, or the reference the user passed — a root's slug, or `3.2`, which is child `02` of child `03` of the root, resolved down the numbered directories under `.archie/`.
 
-A **Split** Epic stops the run. Split and Specified are mutually exclusive, so the Spec belongs to one of its leaves: name the children and ask which one. An Epic that already holds a `spec.md` is being re-specified — say what the existing Spec covers, and what state any Tasks are in, and get the overwrite agreed before touching it.
+A **Split** Epic stops the run. Split and Specified are mutually exclusive, so the Spec belongs to one of its leaves: name the children and ask which one. An Epic that already holds a `spec.md`, or a `## Spec` section in its own text, is being re-specified — say what the existing Spec covers, and what state any Tasks are in, and get the overwrite agreed before touching it.
 
 Done when you hold one Epic that carries an `epic.md`, no child directories, and the user's call to specify it.
 
@@ -35,7 +33,7 @@ The answers are already yours. The session settled them question by question, `/
 
 Assemble the Spec's material from what the session produced: the intent and `Decisions` in `epic.md`, the terms and ADRs the session wrote, and the findings it pointed at in `.archie/research/`.
 
-**When the session is not in context** — a fresh `/archie-to-spec 3.2` — read the same material off disk: this Epic's `epic.md`, every ancestor's `epic.md` up the path, `CONTEXT.md`, the ADRs touching this area, the earlier siblings' code, and the findings its `## Research` lists. In Archie the ADRs and the terms are the Project's Notes, and the findings are the Notes linked to this Epic. A gap you can close by reading is not a question; one that genuinely never got answered goes back to the user.
+**When the session is not in context** — a fresh `/archie-to-spec 3.2` — read the same material back: this Epic's `epic.md`, every ancestor's `epic.md` up the path, `CONTEXT.md`, the ADRs touching this area, the earlier siblings' code, and the findings its `## Research` lists or that are linked to it. A gap you can close by reading is not a question; one that genuinely never got answered goes back to the user.
 
 Write in the glossary's vocabulary throughout. Where the synthesis **contradicts an ADR**, hand it to `/archie-domain-modeling` rather than quietly overriding it — whether the contradiction amends or supersedes is that skill's call, not yours.
 
@@ -52,10 +50,10 @@ Two rules govern the rest, and they are what keeps a Spec true weeks later:
 - **Name surfaces, never file locations.** A surface is what other code or a person calls: an endpoint and its shape, a URL, a CLI flag, an exported API, a module or component name, a package. Those are what was agreed and they survive a refactor; `apps/api/src/shift/shift.controller.ts` does not, and the code is where that lives.
 - **`User Stories` is long.** Every aspect of the work, one story each, in the template's `As a … I want … so that …` form. `/archie-to-tasks` slices against this list, so a thin list hides work rather than removing it.
 
-Anything the session settled that reaches past this Epic belongs in `CONTEXT.md` or `docs/adr/` — in Archie, the Project's Notes — not only in the Spec: the tree is disposable and the Spec goes with it. Invoke `/archie-domain-modeling` on anything still unrecorded before you finish.
+Anything the session settled that reaches past this Epic belongs in `CONTEXT.md` or `docs/adr/`, not only in the Spec: the tree is disposable and the Spec goes with it. Invoke `/archie-domain-modeling` on anything still unrecorded before you finish.
 
 Done when `spec.md` exists, every section other than the two placeholders carries content, and no line names a path.
 
 ## 4. Hand off
 
-Report in one line — the path, or the Epic's key — then name `/archie-design` as the next step and stop. The Epic is now **Specified** and undesigned, and nothing can be built from it until the how is settled.
+Report in one line — the path, or the Epic's key — then name `/archie-design` as the next step and stop. The Epic is **Specified** and undesigned, and nothing can be built from it until the how is settled.

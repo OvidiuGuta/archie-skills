@@ -1,6 +1,6 @@
 ---
 name: archie-scope
-description: Reaching shared understanding of what one Epic covers — inherit, interview at altitude, then recommend splitting it into thin children or specifying it. The what-step of Archie's planning phase.
+description: Reaching shared understanding of what one Epic covers — inherit, interview at altitude, then recommend splitting it into thin children or specifying it. The what-step of /archie-architect's planning phase.
 ---
 
 # Scope
@@ -17,15 +17,13 @@ You settle the **what**. How it gets built is `/archie-design`'s, on a leaf, aft
 
 ## 1. Open the Epic
 
-### Where the tree lives
+### Where the plan lives
 
-You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project's full description, and when they leave you unsure, ask the human. The `get_index` operation returns the Index, and `get_project` one Project, both run from a script in the Archie MCP server's `execute_read`. When no Project fits, or there is no Archie connection, the tree lives on files, as the steps below describe.
+The steps below describe a plan kept in files under `.archie/`. A reference that resolves there stays there. For any other plan, look for an installed skill whose description says it keeps plans for any work, load it, and ask whether this work is its own. Yes keeps the plan there, no keeps it in files; when it is unsure, or several say yes, ask the human. With no such skill, the plan is in files. Terms and ADRs follow the same rule on their own: they stay in the repo when it has any.
 
-In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers, and in Archie each file is part of a Task: `epic.md` is the Epic's body, `spec.md` its `## Spec` section with the Spec's headings one level down, a task file a Task's body, a child directory a child Epic, `Blocked by` the Task's `blocks` edges, and a research finding a Note linked to the Epic.
+When another skill keeps the plan, each file a step names is a part of the plan, and that skill finds its place. Write the headings, markers and lines exactly as given here, since the next step reads them. When a step says what is now true of the work, tell that skill; if it has no place for it, say so in the report and carry on. Tell any helper you dispatch where the plan lives.
 
-Every Type, Label and Status a step names binds to a row of the human's flows by its description. A Type or Label binds to the one whose description fits; with none, stop and name `/archie-setup`, since nothing is created without it. A Status binds to the one whose description fits the move, or else to the only Status in the group the step names beside it; with neither, skip the move and say so in the report, since the work reads its state off content. With several fitting, ask the human in one line. The operations the Archie MCP server's `discover` serves say how each row is read and written. Brief any helper you dispatch or invoke with the mode.
-
-Nothing about this Epic is written to disk until the user's call in step 4: a session can be an idea being tested or a question being asked, and it becomes work only when the user says so. Hold the Epic in the session until then.
+Nothing about this Epic is written until the user's call in step 4: a session can be an idea being tested or a question being asked, and it becomes work only when the user says so. Hold the Epic in the session until then.
 
 **A loose idea** — no reference, just a subject. Agree a title and a slug — any slug but `research`, which `.archie/research/` holds. This is the root Epic and carries no number, and its `epic.md` will look like this when the call writes it:
 
@@ -48,9 +46,9 @@ Nothing about this Epic is written to disk until the user's call in step 4: a se
 2. `02-{slug}` — {one line of intent}
 ```
 
-`## Decisions` is **always written**, because its presence is what marks this Epic as scoped. `Research` appears only when the session took the research exit. `Children` appears only on a Split Epic; a Specified Epic has `spec.md` and `tasks/` beside this file instead. In Archie the children are child Epics in build order, so the body carries no `Children` list.
+`## Decisions` is **always written**, because its presence is what marks this Epic as scoped. `Research` appears only when the session took the research exit. `Children` appears only on a Split Epic; a Specified Epic has `spec.md` and `tasks/` beside this file instead.
 
-**An Epic reference** (`3.2`, or a root's slug) — resolve it down the numbered directories and open that Epic. A reference that does not resolve stops the session and goes to the user.
+**An Epic reference** (`3.2`, or a root's slug) — resolve it down the numbered directories and open that Epic. One that does not resolve there is offered to the skill that keeps plans; when no skill holds it, the session stops and it goes to the user.
 
 An Epic that is already **Split** is not the one to scope: name its children's states and ask which to open. An Epic that already carries a `spec.md` has had its session; re-running here means **re-scoping**, in `references/reshaping.md`.
 
@@ -62,7 +60,7 @@ An Epic deep in a tree has most of its constraints already settled, in two place
 
 ### What was written down
 
-- **`CONTEXT.md`** — the project's language. Ask in it. In Archie, it and the ADRs are the Project's Notes.
+- **`CONTEXT.md`** — the project's language. Ask in it.
 - **The ADRs touching this area** — read the titles, then the bodies of the ones that bear on this subject. A question an ADR already answers is not a question.
 - **Every ancestor's `epic.md`**, walking the path from the root down to this Epic's parent. Those `Decisions` lines are inherited, **not copied**: they stay where they were written, because copying them onto children would contradict thin children and would need backfilling every time an ancestor settles something after the split. A decision spanning siblings is settled at the parent, so no sibling inherits one it never weighed in on.
 
@@ -92,7 +90,7 @@ Fill it before asking anything: name every question this Epic raises — from th
 
 **At altitude** means the answer does reach past one part: settle it here, now. **Below altitude** means it lives inside one part, so it is deferred to the moment that part is worked on — a bet on strictly greater knowledge later, since by then that part's earlier siblings are built and their code is there to read.
 
-**The gate is enforced, not advisory.** A question that fails it is deferred the moment it occurs to you, never asked because the conversation happened to be nearby. Asking below altitude is how a session about a whole application ends up specifying one screen's layout, which is the waterfall Archie exists to replace. Sessions terminate on their own because cross-cutting decisions at any resolution are few, while local ones are many.
+**The gate is enforced, not advisory.** A question that fails it is deferred the moment it occurs to you, never asked because the conversation happened to be nearby. Asking below altitude is how a session about a whole application ends up specifying one screen's layout, which is the waterfall this flow exists to replace. Sessions terminate on their own because cross-cutting decisions at any resolution are few, while local ones are many.
 
 **A how-question is not yours either.** Which endpoints exist, which components get built, which package gets added, where the tests attach — those are `/archie-design`'s, one rung down, on a leaf whose Spec exists. Say so and move on:
 
@@ -112,7 +110,7 @@ The user overrules the gate continuously. When they name a deferred question, it
 
 ### Record what settles, the moment it settles
 
-**The durable levels are written now**, before the next question is asked. Invoke `/archie-domain-modeling` for a **domain term** or a decision **clearing the ADR bar**, and `/archie-standards` when the user states how they want code written — a **coding standard**. Each owns its destinations and knows nothing about this tree. In Archie a term or an ADR goes to the Project, and a standard stays in the repo in both modes. Those are the levels that outlive the tree, so a session that dies before the call, or ends on neither, must not take them with it.
+**The durable levels are written now**, before the next question is asked. Invoke `/archie-domain-modeling` for a **domain term** or a decision **clearing the ADR bar**, and `/archie-standards` when the user states how they want code written — a **coding standard**, which stays in the repo wherever the plan lives. Each owns its destinations and knows nothing about this tree. Those are the levels that outlive the tree, so a session that dies before the call, or ends on neither, must not take them with it.
 
 **The residue is held in the session** and written on the call in step 4: one line per decision, no reasoning, the list you will put under `## Decisions`. Keep it as you go rather than reconstructing it at the end, restate it in every check-in, and revise a line in place when a later answer sharpens it. The residue is the level defined to die with the tree, so holding it costs the same class of loss a pivot already costs.
 
@@ -122,11 +120,11 @@ If a residue line will not fit in one line, it needed its reasoning — which me
 
 An at-altitude question about a **fact** — something the user would have to go and read — takes the research exit rather than the user's attention. It runs in a **sub-agent** and comes back as a **pointer**, so the reading never enters this session's context.
 
-Spawn the sub-agent and tell it to use `/archie-research`; the skill is the sub-agent's, and what only you know is the brief: the question in one sentence, what decision is waiting on it, and the destination — `.archie/research/<slug>.md`, or in Archie a Note on the Project. One answerable question per sub-agent, since a brief asking three things comes back as three shallow answers.
+Spawn the sub-agent and tell it to use `/archie-research`; the skill is the sub-agent's, and what only you know is the brief: the question in one sentence, what decision is waiting on it, and the destination, `.archie/research/<slug>.md`. One answerable question per sub-agent, since a brief asking three things comes back as three shallow answers.
 
 Carry on down the frontier while it runs, and ask the waiting question when its pointer lands.
 
-The destination sits outside the tree, so a finding reaches disk without creating the Epic. Hold each pointer with the residue, for the call to write.
+The destination sits outside the tree, so a finding is kept without creating the Epic. Hold each pointer with the residue, for the call to write.
 
 ### Check in every eight questions
 
@@ -168,21 +166,21 @@ The floor is open, so the answer is not a yes. Four shapes carry consequences:
 
 ### Write on the call
 
-On **split** or **specify**, write the Epic in one go: create `.archie/<path>/` and write `epic.md` with the title, the intent, `## Decisions`, and `## Research` when the session has findings. In Archie, open the Epic, record its decisions and link its findings' Notes to it.
+On **split** or **specify**, write the Epic in one go: create `.archie/<path>/` and write `epic.md` with the title, the intent, `## Decisions`, and `## Research` when the session has findings.
 
 An Epic that already had an `epic.md` is updated in the same single write: the intent sharpened if this session sharpened it, `## Decisions` extended with this session's residue. Its existing lines were settled at this resolution too and are not rewritten away.
 
-On **split**, that write carries the `Children` section and step 5 creates them. On **specify**, give it the Status whose description fits an Epic in planning (group `to-do`), then invoke `/archie-to-spec` **inline, in this session**: it asks nothing, its whole input is the conversation that just happened, and a fresh window would read that off files instead. You still write no `spec.md` yourself. When it reports, that is step 6.
+On **split**, that write carries the `Children` section and step 5 creates them. On **specify**, the Epic is now **in planning**, which in files is said and not written. Then invoke `/archie-to-spec` **inline, in this session**: it asks nothing, its whole input is the conversation that just happened, and a fresh window would read that off files instead. You still write no `spec.md` yourself. When it reports, that is step 6.
 
 ## 5. Split, if that is the call
 
 A child is created **thin**: its directory and its position in the parent's list follow `epic-tree.md`, its `epic.md` holds the title and one or two lines of intent, and it has **no `## Decisions` heading** — not even an empty one, which would make it indistinguishable from a scoped Epic. Nothing else goes in it: no decisions, no questions, no notes toward its own session. It gets its own scoping session later, and everything you could write into it now is something that session will know better.
 
-In Archie, every child takes the Status whose description fits an Epic in planning (group `to-do`) and is blocked by the sibling before it in build order, so only the first can be opened; the parent takes the Status whose description fits an Epic in progress (group `in-progress`), since its planning ends here.
+Every child is now **in planning**, and each one waits for the child before it in build order. The parent is now **in progress**, since its own planning ends here. In files the `Children` list is all that is written of this: no `epic.md` gets a status or a waiting line.
 
 The deferred questions themselves are **not** copied down: they shaped the child's intent, and its own interview will raise the live ones with the siblings' code to read.
 
-Done when every cluster has a directory, an `epic.md` and a position in the parent's list.
+Done, for a plan in files, when every cluster has a directory, a thin `epic.md` and a line in the parent's `Children` list. When another skill keeps the plan, done when it holds every child and has been told that each one is in planning, which child each one waits for, and that the parent is in progress.
 
 Then report the tree as it now stands, name `/archie-architect` on the first child as the next session, and stop. The chain ends here.
 

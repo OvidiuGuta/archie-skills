@@ -19,7 +19,7 @@ An Epic that has child Epics and no Spec. Its children are built in order.
 An Epic that has exactly one Spec and no children. All buildable work lives here, so every Specified Epic is a leaf of the tree.
 
 **Spec**:
-The description of what to build for one Specified Epic. Its own file inside the leaf, never embedded in `epic.md`, and carrying an explicit reference back to its Epic.
+The description of what to build for one Specified Epic, and the contract its Tasks are cut from. It names the Epic it belongs to.
 
 **Task**:
 One unit of buildable work derived from a Spec, and the unit the implementing skills consume — `/archie-implement` when its label says an agent can build it, `/archie-assist` when it needs a person. Referenced as `3.2#1`.
@@ -47,6 +47,10 @@ _Avoid_: merge score, readiness score, effort score
 Where a feature's integration tests attach. Fixed in a Specified Epic's Spec, spanning every Task in that leaf — every Task builds against it and the Closing Task writes the tests on it — which is what puts it at altitude for the Spec and leaves each module's internals to the Task that builds it. Chosen by preferring one the repo already uses, sitting as high as possible, and using as few as possible — which is unjudgeable until the module surface underneath it is known, so it is confirmed in the Design session rather than alongside the Spec's what. Once baked in it is expensive to move.
 _Avoid_: test boundary, integration point, test hook
 
+**Keeper**:
+An installed skill from outside this bundle that keeps the plan, the terms and the ADRs of any work it says is its own.
+_Avoid_: tracker, backend, mode
+
 **Tracer bullet**:
 The shape of a Task: a narrow but complete path through every layer, fired end to end so something observable happens at the far end. The reason a Task carries exactly one demoable outcome rather than one layer's worth of work.
 _Avoid_: vertical slice, spike, walking skeleton
@@ -68,7 +72,7 @@ A rule of the user's about how code is written in a repo, enforceable line by li
 _Avoid_: convention — Archie's own conventions ship inside the skills; code style
 
 **Architect**:
-The router over the four planning steps. It resolves an Epic reference, reads which step that Epic is at off its own files, dispatches that step, reports where the Epic now stands, and stops. One interview per invocation, so a step holding an interview carries its own synthesis to the end and the four steps run as two sessions — or one, when the user takes the offer to design inline after a specify. It holds no discipline of its own.
+The router over the four planning steps. It resolves an Epic reference, reads which step that Epic is at off what the Epic holds, dispatches that step, reports where the Epic now stands, and stops. One interview per invocation, so a step holding an interview carries its own synthesis to the end and the four steps run as two sessions — or one, when the user takes the offer to design inline after a specify. It holds no discipline of its own.
 _Avoid_: Architect as the name of the interviewing session — that is Scope.
 
 **Scope**:

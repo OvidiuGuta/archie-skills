@@ -29,16 +29,18 @@ Everything about a leaf sits inside the leaf, so a Task, its Spec and its Epic a
 
 ## Structural state is derived from the files
 
-Read an Epic's state off its own files rather than off a status line. The same read says which planning step is next, so a session resumes an Epic without being told where it was left:
+Read an Epic's state off its own files rather than off a status line. The same read says which planning step is next, so a session resumes an Epic without being told where it was left. The first row that matches is the state:
 
 | Files present | State | Next planning step |
 | --- | --- | --- |
-| `epic.md` with no `## Decisions` heading | **thin** | scope it |
 | child `NN-<slug>` directories | **Split** | none here — its children are scoped in the parent's build order |
+| `epic.md` with no `## Decisions` heading | **thin** | scope it |
 | `epic.md` carrying `## Decisions`, no children, no `spec.md` | **scoped** | write its Spec |
 | `spec.md` carrying `_Not yet designed._` | **Specified**, undesigned | design it |
 | `spec.md` complete, no `tasks/` | **Specified** | slice it into Tasks |
 | `tasks/` populated | **Specified** | none — hand a Task to the implementing phase |
+
+A part counts wherever it is held. A Spec under a `## Spec` heading in the Epic's own text, its sections one level down, is that Epic's `spec.md`. Child Epics with no `Children` list, each waiting on the one before it, are in that build order.
 
 Two **literal markers** carry the states a bare file listing cannot:
 
@@ -55,11 +57,11 @@ Only `NN-<slug>` directories are children. `prototypes/` is a session artifact o
 
 `prototypes/` holds only what has nowhere else to live: a logic demo is one self-contained HTML file, so it goes here. A **UI** prototype is mounted on the real route in the app source, because variants are only judgeable against the real header, sidebar and data — it lives on its own throwaway `prototype/<slug>` branch, and it is not a session artifact under `.archie/`.
 
-A directory holding both children and a `spec.md` was hand-edited into an invalid state. Stop and surface it to the user.
+A directory holding both children and a `spec.md` is the exception to the table: it was hand-edited into an invalid state. Stop and surface it to the user.
 
 ## Progress is derived too
 
-An Epic's progress is the state of the Tasks in its subtree, counted when it is asked for, and an Epic is complete when every Task beneath it is `done`. No status line lives in `epic.md`, so no status line can be stale.
+An Epic's progress is the state of the Tasks in its subtree, counted when it is asked for, and an Epic is complete when every Task beneath it is `done`. A state a planning step says of an Epic, such as **in planning**, is only said: in files nothing is written for it, so nothing can be stale. The one status line an `epic.md` ever carries is the `Status: ready-for-review` that an Epic run of `/archie-implement` writes when the last Task lands.
 
 ## Identity numbering
 

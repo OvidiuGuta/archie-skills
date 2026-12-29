@@ -35,7 +35,7 @@ A new standard contradicting one already in the file earns an interruption: name
 Coding standards live in [STANDARDS.md](STANDARDS.md) — binding for all code written in this repo.
 ```
 
-`AGENTS.md` is the user's file: append that line, touch nothing else, and create the file with that line alone if the repo has none. The link is what makes the standards bind every agent working in the repo, with or without an Archie skill.
+`AGENTS.md` is the user's file: append that line, touch nothing else, and create the file with that line alone if the repo has none. The link is what makes the standards bind every agent working in the repo, with or without an `archie-` skill.
 
 ## Say what you wrote
 

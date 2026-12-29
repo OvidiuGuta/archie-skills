@@ -1,6 +1,6 @@
 # `docs/adr/`
 
-One directory at the repo root, sequential filenames from `0001-<slug>.md`. Scan for the highest number and add one. Create the directory when the first ADR needs it.
+In the repo, one directory at the root, sequential filenames from `0001-<slug>.md`. Scan for the highest number and add one. ADRs already kept in another folder stay there, and the new one joins them, named and numbered as they are.
 
 ```md
 # {Short title of the decision}
@@ -20,5 +20,5 @@ A decision that will not fit in one line needed its reasoning, which is the same
 
 ADRs are living documents.
 
-- **A sharpening** — the decision gets more precise and the earlier statement still holds. **Amend that ADR in place.** A second file would be a fuller copy of the first, and `git log` is already the audit trail.
+- **A sharpening** — the decision gets more precise and the earlier statement still holds. **Amend that ADR in place.** A second ADR would be a fuller copy of the first, and its history is already the audit trail.
 - **A reversal** — the earlier statement is no longer true. **Write a new ADR superseding the old one**, linking it.

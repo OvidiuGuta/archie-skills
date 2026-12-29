@@ -1,5 +1,7 @@
 # In Archie, the skills own the layout and route on content
 
+_Superseded in part by [0027](0027-the-flow-names-no-tracker.md): the skills name no tracker, so what they say of Archie's rows goes. Routing on content and owning the layout stand._
+
 Supersedes the "Archie mode has five Epic Statuses" section of [0022](0022-planning-commits-on-the-call.md).
 
 In Archie the skills were coupled to one seeded flow: `/archie-architect` routed on the `**Next:**` line of the Epic's Status, and the Epic's body layout (intent, `## Decisions`, `## Spec` with its sections at `###`) was written only in the seeded Epic Type's description (archie ADR-0114). A production Archie now starts with no Workflow, Task Type or Status seeded (archie ADR-0137), so the human builds their flows by hand and will write neither `Next:` lines nor layout prose. The skills therefore own both:

@@ -14,19 +14,19 @@ An independent verifier confirms every 🔴 before it reaches the report, and a 
 
 ## 1. Resolve the diff
 
-### Where the tree lives
+### Where the plan lives
 
-You work out whether this session plans in Archie, and in which Project: a Task key settles it, and otherwise the reference, the folder, the conversation and the Projects in the Index decide, with `get_project` for a Project's full description, and when they leave you unsure, ask the human. The `get_index` operation returns the Index, and `get_project` one Project, both run from a script in the Archie MCP server's `execute_read`. When no Project fits, or there is no Archie connection, the tree lives on files, as the steps below describe.
+The steps below describe a plan kept in files under `.archie/`. A reference that resolves there stays there. For any other plan, look for an installed skill whose description says it keeps plans for any work, load it, and ask whether this work is its own. Yes keeps the plan there, no keeps it in files; when it is unsure, or several say yes, ask the human. With no such skill, the plan is in files. Terms and ADRs follow the same rule on their own: they stay in the repo when it has any.
 
-In Archie, every reference is a Task key such as `ARC-12`; refuse a `3.2` or a `3.2#1` with one line saying the folder plans in Archie. The steps below name the tree's files and markers, and in Archie each file is part of a Task: `epic.md` is the Epic's body, `spec.md` its `## Spec` section with the Spec's headings one level down, a task file a Task's body, a child directory a child Epic, `Blocked by` the Task's `blocks` edges, and a research finding a Note linked to the Epic.
-
-Every Type, Label and Status a step names binds to a row of the human's flows by its description. A Type or Label binds to the one whose description fits; with none, stop and name `/archie-setup`, since nothing is created without it. A Status binds to the one whose description fits the move, or else to the only Status in the group the step names beside it; with neither, skip the move and say so in the report, since the work reads its state off content. With several fitting, ask the human in one line. The operations the Archie MCP server's `discover` serves say how each row is read and written. Brief any helper you dispatch or invoke with the mode.
+When another skill keeps the plan, each file a step names is a part of the plan, and that skill finds its place. Write the headings, markers and lines exactly as given here, since the next step reads them. When a step says what is now true of the work, tell that skill; if it has no place for it, say so in the report and carry on. Tell any helper you dispatch where the plan lives.
 
 The input is one of three:
 
 - **A PR** — the diff is `gh pr diff <number>`, measured against the PR's base.
 - **The current branch** — the diff is `git diff $(git merge-base main HEAD)` plus the untracked files `git status --porcelain` lists.
-- **An Epic reference** (`3.2`, resolved down the numbered directories under `.archie/`) — the diff is the branch-or-PR diff above; the Epic adds the contracts, the leaf's `spec.md` and its `tasks/*.md`, which is what turns the Spec axis on. In Archie the reference is the leaf's key.
+- **An Epic reference** (`3.2`, resolved down the numbered directories under `.archie/`, or its key) — the diff is the branch-or-PR diff above; the Epic adds the contracts, the leaf's `spec.md`, or the `## Spec` section in the Epic's own text, and its `tasks/*.md`, which is what turns the Spec axis on.
+
+A PR or a branch handed over on its own has no plan: review it from the diff, the PR's conversation and the repo alone.
 
 Confirm the diff is non-empty before going further: a bad ref or an empty diff fails here, not inside two parallel sub-agents.
 
@@ -52,9 +52,9 @@ The **grade** has two tiers, per axis and overall: 🟢 **mergeable** when no �
 
 Both go out **through the sub-agent tool**, so neither pollutes the other's context. Without an Epic, only Standards goes out, and the header says the Spec axis was skipped and why. Each briefing file below is the whole of its axis's discipline, so each prompt opens with: **read your briefing file in full before reviewing — it carries your rules, your severities and your report format.**
 
-**The Spec sub-agent's prompt** carries the diff command, the paths to `spec.md` and the task files, and the path to [`references/spec-review.md`](references/spec-review.md). In Archie it carries the Spec and the Task bodies as text, with the leaf's closing Task named as such, since the briefing reads `Integration:` lines.
+**The Spec sub-agent's prompt** carries the diff command, the paths to `spec.md` and the task files, and the path to [`references/spec-review.md`](references/spec-review.md). With no file to point at, it carries the Spec and every Task as text in place of the paths: each one whole, under its own reference, because the axis quotes contract lines and reads `Integration:` lines off them.
 
-**The Standards sub-agent's prompt** carries the diff command, the repo's own standards files — `STANDARDS.md` first, then `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` — and the path to [`references/standards-review.md`](references/standards-review.md). Those files stay on disk in Archie mode.
+**The Standards sub-agent's prompt** carries the diff command, the repo's own standards files — `STANDARDS.md` first, then `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` — and the path to [`references/standards-review.md`](references/standards-review.md). Those are files in the repo wherever the plan lives.
 
 **On a re-review, both prompts also carry** the memory, the since-diff command and the path to [`references/re-review.md`](references/re-review.md), read in full the same way. With the Spec axis skipped, the Standards axis carries forward every earlier finding.
 
@@ -66,7 +66,7 @@ With a PR in play, once both axes return, read the user's comments on it yoursel
 
 Once both axes return with a new 🔴, dispatch **one** verifier sub-agent through the sub-agent tool. With none, skip this step.
 
-**Its prompt** carries the diff command, the path to [`references/blocker-check.md`](references/blocker-check.md) with the same read-in-full opening as the axes, and every new 🔴 from both axes as three parts: its **claim** with its `file:line`, its **quoted line**, and its **named failure**. Nothing else from the axes goes in — no Suggestions, and none of their reasoning — because a verifier handed the argument tends to agree with it. In Archie mode, the quoted line's source goes in as text, as it did for the Spec axis. On a re-review it also carries the since-diff command.
+**Its prompt** carries the diff command, the path to [`references/blocker-check.md`](references/blocker-check.md) with the same read-in-full opening as the axes, and every new 🔴 from both axes as three parts: its **claim** with its `file:line`, its **quoted line**, and its **named failure**. Nothing else from the axes goes in — no Suggestions, and none of their reasoning — because a verifier handed the argument tends to agree with it. When the Spec axis got its contracts as text, the Spec or Task a line is quoted from goes in as text too. On a re-review it also carries the since-diff command.
 
 A `[pr]` 🔴 is the user's own word, and a still-open earlier 🔴 was checked when first raised: both stand without the verifier.
 
@@ -124,9 +124,11 @@ Done when the user has named the findings in their words, or declined the round.
 
 One engineer sub-agent, dispatched through the sub-agent tool, running `/archie-tdd`, so the fix is driven by a test and re-runs the gates. A finding with no behaviour to drive, like a rename or a missing type, is a fix it makes without a test.
 
-Its brief is **exit criteria**: the complete list of what must be true once the fix lands, and nothing else. One entry per accepted finding — its `file:line`, the behaviour expected there, and what proves it. Paths and code belong here, unlike a Task's acceptance criteria, because the engineer is repairing a named line rather than building an outcome.
+Its brief carries two things: **where the plan lives**, as step 1 settled it, or that there is none, and the **exit criteria**.
 
-Done when every accepted finding has an entry the engineer can check itself against.
+The exit criteria are the complete list of what must be true once the fix lands, one entry per accepted finding — its `file:line`, the behaviour expected there, and what proves it. Paths and code belong here, unlike a Task's acceptance criteria, because the engineer is repairing a named line rather than building an outcome.
+
+Done when the brief says where the plan lives, or that there is none, and every accepted finding has an entry the engineer can check itself against.
 
 ## 8. Verify the fix and re-grade
 
@@ -145,7 +147,7 @@ An Epic run invokes you inline on its Epic and its draft PR, with nobody there t
 
 1. **Review.** Run steps 1 to 5. On the run's second pass, step 1 finds the first pass's comment, so it is a re-review, and that comment's drops carry forward as dismissed.
 2. **Triage, in place of step 6.** Drop a finding only when it is **wrong**, a fact you can check: its quoted contract line does not say what the finding claims, the failure it names cannot happen on the path it gives, or it asks for something no contract or standard asks for. Every other finding, 🔴 and 🟠 alike, is kept — disagreeing with its wording or weight keeps it in.
-3. **Comment.** Post the step 5 report and the triage with `gh pr comment`, an empty list left out. Each kept finding is written as its **exit criterion**, as step 7 describes, so the run briefs its engineer with this list as it stands:
+3. **Comment.** Post the step 5 report and the triage with `gh pr comment`, an empty list left out. Each kept finding is written as its **exit criterion**, as step 7 describes, so the run can put this list in its engineer's brief unchanged:
 
 ```md
 {the step 5 report}
